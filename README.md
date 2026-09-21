@@ -4,6 +4,9 @@ Live time and weather in two places at once — built to keep track of what time
 
 **→ [chadlxvi.github.io/here-and-there](https://chadlxvi.github.io/here-and-there/)**
 
+## New Offline version.
+-no wether
+
 ## What it shows
 
 - **Two live clocks**, in 12-hour and 24-hour at the same time
