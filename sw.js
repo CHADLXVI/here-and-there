@@ -9,7 +9,7 @@
  * state, which is the truth.
  */
 
-var CACHE = "here-and-there-v17";
+var CACHE = "here-and-there-v18";
 
 var SHELL = [
   "./",
@@ -68,7 +68,8 @@ self.addEventListener("fetch", function (e) {
     var onOutpost = url.pathname.indexOf("/outpost") !== -1;
     var key = onOutpost ? "./outpost/" : "./index.html";
     e.respondWith(
-      fetch(req)
+      // no-store: skip the browser's own 10-minute copy so a new deploy shows on the next open
+      fetch(req, { cache: "no-store" })
         .then(function (res) {
           if (res.ok) {
             var copy = res.clone();
