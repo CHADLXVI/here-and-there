@@ -89,7 +89,7 @@ button,input{font:inherit}
 .day.f-hard,.day.f-freeze{border-color:var(--red);box-shadow:0 0 14px #ff4d3d33}.day.f-frost{border-color:var(--holo);box-shadow:0 0 14px #4fd8ff22}
 .day .dn{font:700 14px Orbitron,sans-serif;color:var(--amber)}
 .day svg{width:58px;height:58px;display:block;margin:4px auto;filter:drop-shadow(0 0 6px #4fd8ff55)}
-.day .t{font:800 19px Orbitron,sans-serif;white-space:nowrap}.day .t span{color:var(--holo);font-weight:600;font-size:15px}
+.day .t{font:800 19px Orbitron,sans-serif;white-space:nowrap}.day .t b{font-weight:800}.day .t span{color:var(--holo);font-weight:600;font-size:15px}
 .day .w{min-height:2.6em;line-height:1.3}
 .tag{display:inline-block;border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:600;margin-top:4px}
 .tg-hard,.tg-freeze{background:#ff4d3d26;color:#ff9b88}.tg-frost{background:#4fd8ff1f;color:var(--holo)}.tg-snow{background:#f2f8ff1a;color:var(--snow)}
@@ -499,7 +499,8 @@ function renderNow(){let temp,cond='',src,vals;
     src=S.key?'Station not answering; showing model estimate.':'Model estimate. Add the station key in Settings for live readings.';
     vals=[['hum','Humidity',r0(c.relative_humidity_2m)+'%'],['dew','Dew point',r0(c.dew_point_2m)+'°'],['wind','Wind',r0(c.wind_speed_10m)+' mph'],['gust','Gusts',r0(c.wind_gusts_10m)+' mph'],['rain','Precip now',r1(c.precipitation)+' in'],['pres','Pressure',r1(c.pressure_msl/33.8639)+' in'+presTrend()]]}
   else return;
-  $('nowTemp').textContent=r0(temp)+'°';$('nowCond').textContent=cond||' ';$('nowSrc').textContent=src;renderTiles(vals);
+  $('nowTemp').textContent=r0(temp)+'°';tcol($('nowTemp'),temp);$('nowCond').textContent=cond||' ';$('nowSrc').textContent=src;renderTiles(vals);
+  {const dv=WU?WU.imperial?.dewpt:FC?.current?.dew_point_2m;tcol(document.querySelector('[data-ex=dew] b'),dv)}
   if(WU1&&WU1.length>2){const v=WU1.map(o=>o.imperial?.tempAvg).filter(x=>x!=null);$('nowSrc').textContent+=` · Today so far ${r0(Math.min(...v))}° to ${r0(Math.max(...v))}°`}}
 
 
@@ -509,7 +510,7 @@ function codeAt(t){const H=FC.hourly;let b=0,bd=1e15;H._T.forEach((x,i)=>{const 
 function renderNowSide(){if(!FC)return;const el=$('nowSide'),H=FC.hourly,now=new Date();
   let day=now,st=sunTimes(now,S.lat,S.lon);if(st.set<now){day=addDays(now,1);st=sunTimes(day,S.lat,S.lon)}
   const slots=[];for(let h=1;slots.length<2&&h<24;h++){const t=new Date(now);t.setMinutes(0,0,0);t.setHours(t.getHours()+h);if(t.getHours()%2===0)slots.push(t)}
-  const row=(lab,t,k)=>`<div><span>${lab}</span>${icon(k)}<b>${r0(tempAt(t))}°</b></div>`;
+  const row=(lab,t,k)=>{const v=tempAt(t);return`<div><span>${lab}</span>${icon(k)}<b style="color:${rampColor(v)}">${r0(v)}°</b></div>`};
   const wk=t=>{const i=codeAt(t),hr=t.getHours();return wxKind(H.weather_code[i],{night:t<sunTimes(t,S.lat,S.lon).rise||t>sunTimes(t,S.lat,S.lon).set,rain:H.rain[i],snow:H.snowfall[i]}).k};
   const tag=day===now?'':' tmrw';
   el.className='nowSide ns-hours';
@@ -522,15 +523,16 @@ function renderHiLo(){if(!FC)return;const H=FC.hourly,D=FC.daily,now=new Date(),
     if(WU1)WU1.forEach(o=>{const t=pLocal(o.obsTimeLocal);if(t>=s&&t<=until&&o.imperial?.tempLow!=null)v.push({t,v:o.imperial.tempLow})});
     if(v.length){const m=v.reduce((a,b)=>b.v<a.v?b:a);low=m.v;src='station, '+hFmt(m.t)}}
   if(low==null){const w=windowIdx(H,s,until);if(w){let m=w[0];for(let i=w[0];i<=w[1];i++)if(H.temperature_2m[i]<H.temperature_2m[m])m=i;low=H.temperature_2m[m];src='model, '+hFmt(H._T[m])}}
-  $('lastLow').textContent=r0(low)+'°';$('lastLowSrc').textContent=src;
+  $('lastLow').textContent=r0(low)+'°';tcol($('lastLow'),low);$('lastLowSrc').textContent=src;
   const late=now.getHours()>=15,di=D.time.indexOf(ymd(late?addDays(today,1):today));
-  $('highLab').textContent=late?"Tomorrow's high":"Today's high";$('dayHigh').textContent=r0(D.temperature_2m_max[di])+'°';
+  $('highLab').textContent=late?"Tomorrow's high":"Today's high";$('dayHigh').textContent=r0(D.temperature_2m_max[di])+'°';tcol($('dayHigh'),D.temperature_2m_max[di]);
   const tn=tonightOf(nights(H));
-  if(tn){$('nextLow').textContent=r0(tn.air)+'°';$('nextLowSrc').textContent='around '+hFmt(tn.at)}}
+  if(tn){$('nextLow').textContent=r0(tn.air)+'°';tcol($('nextLow'),tn.air);$('nextLowSrc').textContent='around '+hFmt(tn.at)}}
 
 function tonightOf(N){const now=new Date();return now.getHours()<6?N[0]:(N.find(n=>ymd(n.start)===ymd(now))||N[0])}
 
 const RAMP=[[10,[96,72,210]],[20,[52,104,235]],[28,[64,146,255]],[32,[79,200,255]],[38,[72,214,204]],[45,[89,217,142]],[55,[164,222,82]],[65,[255,220,70]],[75,[255,170,50]],[85,[255,112,48]],[95,[230,50,40]]];
+const tcol=(el,t)=>{if(el)el.style.color=t==null||isNaN(t)?'':rampColor(t)};
 function rampColor(t){if(t<=RAMP[0][0])return`rgb(${RAMP[0][1]})`;for(let i=1;i<RAMP.length;i++){const[a,ca]=RAMP[i-1],[b,cb]=RAMP[i];if(t<=b){const f=(t-a)/(b-a);return`rgb(${ca.map((c,j)=>Math.round(c+(cb[j]-c)*f)).join(',')})`}}return`rgb(${RAMP[RAMP.length-1][1]})`}
 function renderNightBar(n){const D=FC.daily,now=new Date();
   const set=sunTimes(n.start,S.lat,S.lon).set,rise=sunTimes(n.morning,S.lat,S.lon).rise;
@@ -551,7 +553,7 @@ function renderTonight(){if(!FC)return;const now=new Date(),n=tonightOf(nights(F
   const frosty=n.level!=='ok'&&SEV[n.wx.k]<=3.5;
   $('tnIcon').innerHTML=icon(frosty?(n.level==='hard'?'hardfreeze':'frost'):n.wx.k,true);
   $('tnWx').textContent=frosty?`${n.wx.l} skies, ${n.level==='hard'?'hard freeze':'frost'} at ground level`:n.wx.l;
-  $('tnLine').innerHTML=`Low <b>${r0(n.air)}°</b> at the station around ${esc(hFmt(n.at))} · beds about <b>${r0(n.plant)}°</b>`;
+  $('tnLine').innerHTML=`Low <b style="color:${rampColor(n.air)}">${r0(n.air)}°</b> at the station around ${esc(hFmt(n.at))} · beds about <b style="color:${rampColor(n.plant)}">${r0(n.plant)}°</b>`;
   const ch=[];if(n.snow>=0.05)ch.push(['Snow '+r1(n.snow)+' in','']);if(n.rain>=0.05)ch.push(['Rain '+r1(n.rain)+' in','']);
   if(n.below)ch.push([n.below+' h at or below 32°','r']);if(n.gust>=30)ch.push(['Gusts '+r0(n.gust)+' mph','a']);
   $('tnChips').innerHTML=ch.map(([t,c])=>`<span class="chip ${c}">${esc(t)}</span>`).join('');
@@ -570,7 +572,7 @@ function renderDays(){if(!FC)return;const D=FC.daily,H=FC.hourly,N=nights(H),tod
     const sn=D.snowfall_sum[i]||0;let snow='';if(sn>=0.05)snow=`<span class="tag tg-snow">Snow ${r1(sn)} in</span>`;else if(fl!=null&&fl<1200)snow=`<span class="tag tg-snow">Snow possible</span>`;
     const tag=nt&&nt.level!=='ok'?`<span class="tag tg-${nt.level}">${esc(LV[nt.level][0])} ${r0(nt.plant)}°</span>`:'';
     html+=`<div class="day ${nt?'f-'+nt.level:''}"><div class="dn">${ds===today?'Today':esc(wkFmt(d))}</div><span class="note dt">${esc(dFmt(d))}</span>${icon(w.k,false)}
-      <div class="t">${r0(D.temperature_2m_max[i])}° <span>${r0(D.temperature_2m_min[i])}°</span></div><div class="w">${esc(w.l)}</div>
+      <div class="t"><b style="color:${rampColor(D.temperature_2m_max[i])}">${r0(D.temperature_2m_max[i])}°</b> <span style="color:${rampColor(D.temperature_2m_min[i])}">${r0(D.temperature_2m_min[i])}°</span></div><div class="w">${esc(w.l)}</div>
       <div class="note rn">Rain ${r0(D.precipitation_probability_max[i])}% · ${r1(D.precipitation_sum[i])} in</div>
       ${fl!=null?`<div class="note sl">Snow level ${fl<0?'sea level':(Math.round(fl/100)*100).toLocaleString()+' ft'}</div>`:''}${tag}${snow}</div>`});
   $('days').innerHTML=html}
