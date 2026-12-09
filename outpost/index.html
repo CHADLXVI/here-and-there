@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Logan Hill Outpost</title>
+<title>Logan Hill</title>
 <meta name="theme-color" content="#04060c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -198,7 +198,8 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 .apptabs a{font-size:13px;font-weight:600;color:var(--holo);text-decoration:none;padding:6px 14px;border-radius:999px;white-space:nowrap;line-height:1.3}
 .apptabs a[aria-current=page]{background:var(--amber);color:#04060c}
 .apptabs a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-@media(max-width:600px){.top{flex-wrap:wrap}.topR{order:-1;width:100%}.apptabs{flex:1}.apptabs a{flex:1;text-align:center;padding:8px 10px}}
+.gear{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+@media(max-width:600px){.top{flex-wrap:wrap}.topR{order:-1;width:100%;flex-wrap:nowrap;gap:8px}.apptabs{flex:1}.apptabs a{flex:1;text-align:center;padding:8px 4px;font-size:12.5px}#openSettings{padding:0 11px}#openSettings .lbl{display:none}.gear{margin:0}}
 /* weather hologram animation */
 @media(prefers-reduced-motion:no-preference){
   .fall{animation:fall 1.4s linear infinite}.fall.d1{animation-delay:-.45s}.fall.d2{animation-delay:-.9s}
@@ -220,10 +221,10 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 <canvas id="stars" aria-hidden="true"></canvas>
 <section class="band" id="hero"><div class="wrap">
   <div class="top">
-    <div><h1>Logan Hill Outpost</h1><div class="meta" id="updated"><span class="dot off"></span>Contacting sensors…</div></div>
+    <div><h1 id="locName">Logan Hill</h1><div class="meta" id="updated"><span class="dot off"></span>Contacting sensors…</div></div>
     <div class="topR">
-      <nav class="apptabs" aria-label="Switch app"><a href="../">Here &amp; There</a><a href="./" aria-current="page">Outpost</a></nav>
-      <button class="btn" id="openSettings" type="button">Settings</button>
+      <nav class="apptabs" aria-label="Switch page"><a href="../">Here &amp; There</a><a href="./" data-loc="logan" aria-current="page">Logan Hill</a><a href="./?loc=paris" data-loc="paris">Paris</a></nav>
+      <button class="btn" id="openSettings" type="button" aria-label="Settings"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Settings</span></button>
     </div>
   </div>
   <div class="heroGrid">
@@ -304,7 +305,7 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 </div></section>
 
 <footer class="band" style="padding-top:0"><div class="wrap">
-  <p>Live readings from Weather Underground station <span id="ftStation">KWACHEHA29</span> (Davis Vantage Vue, 564 ft). Forecasts and history from <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0); history uses the ERA5-Land model grid, about 10 km wide, so it describes the neighborhood, not one yard. Alerts from the National Weather Service. Plant-level frost is an estimate: a clear, calm night can run several degrees colder at the ground than at the station's sensor. Hail is only forecast where the weather model supports it.</p>
+  <p>Live readings from Weather Underground station <span id="ftStation">KWACHEHA29</span> (<span id="ftDesc">Davis Vantage Vue, 564 ft</span>). Forecasts and history from <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0); history uses the ERA5-Land model grid, about 10 km wide, so it describes the neighborhood, not one yard. <span id="ftAlerts">Alerts from the National Weather Service.</span> Plant-level frost is an estimate: a clear, calm night can run several degrees colder at the ground than at the station's sensor. Hail is only forecast where the weather model supports it.</p>
 </div></footer>
 
 <dialog id="settings">
@@ -325,10 +326,26 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 
 <script>
 {
-const DEF={lat:46.646,lon:-122.839,elevM:172,station:'KWACHEHA29',key:'',offset:4};
+const LOCS={
+  logan:{name:'Logan Hill',place:'Chehalis, Washington',lat:46.646,lon:-122.839,elevM:172,station:'KWACHEHA29',stationDesc:'Davis Vantage Vue, 564 ft',tz:'America/Los_Angeles',alerts:'nws'},
+  paris:{name:'Paris',place:'Paris, France',lat:48.859,lon:2.349,elevM:58,station:'IPARIS18204',stationDesc:'Rue des Lombards, central Paris, 190 ft',tz:'Europe/Paris',alerts:null}};
+const LID=new URLSearchParams(location.search).get('loc')==='paris'?'paris':'logan',L=LOCS[LID];
+const DEF={lat:L.lat,lon:L.lon,elevM:L.elevM,station:L.station,key:'',offset:4};
 let S=Object.assign({},DEF);
-try{Object.assign(S,JSON.parse(localStorage.getItem('wx_settings')||'{}'))}catch(e){}
-const TZ='America/Los_Angeles';
+// the station key is shared by every location; station, offset and position are per location
+try{const g=JSON.parse(localStorage.getItem('wx_settings')||'{}');if(g.key)S.key=g.key;
+  let loc=JSON.parse(localStorage.getItem('wx_loc_'+LID)||'null');
+  if(!loc&&LID==='logan')loc={station:g.station,offset:g.offset,lat:g.lat,lon:g.lon};
+  if(loc)for(const k of['station','offset','lat','lon'])if(loc[k]!=null&&loc[k]!=='')S[k]=loc[k]}catch(e){}
+function saveSettings(){try{const g=JSON.parse(localStorage.getItem('wx_settings')||'{}');g.key=S.key;localStorage.setItem('wx_settings',JSON.stringify(g));
+  localStorage.setItem('wx_loc_'+LID,JSON.stringify({station:S.station,offset:S.offset,lat:S.lat,lon:S.lon}))}catch(e){}}
+const TZ=L.tz;
+// Everything on the page is shown in the location's own clock. Dates are kept as "wall clock" values:
+// NOW() is the location's current wall time; W() turns a real instant into wall time, R() the reverse.
+function tzOffMs(tz,d){const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(d);
+  const g=t=>+p.find(x=>x.type===t).value;return Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'),g('second'))-Math.floor(d.getTime()/1000)*1000}
+const SH=()=>{const d=new Date();try{return tzOffMs(TZ,d)+d.getTimezoneOffset()*60000}catch(e){return 0}};
+const NOW=()=>new Date(Date.now()+SH()),W=d=>new Date(d.getTime()+SH()),R=d=>new Date(d.getTime()-SH());
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r0=x=>x==null||isNaN(x)?'--':Math.round(x);
@@ -415,7 +432,8 @@ const RA=(l,b)=>atan(sin(l)*cos(ob)-tan(b)*sin(ob),cos(l)),DEC=(l,b)=>asin(sin(b
 const ALT=(H,phi,dec)=>asin(sin(phi)*sin(dec)+cos(phi)*cos(dec)*cos(H)),SID=(d,lw)=>rad*(280.16+360.9856235*d)-lw;
 const solM=d=>rad*(357.5291+0.98560028*d),eclL=M=>M+rad*(1.9148*sin(M)+0.02*sin(2*M)+0.0003*sin(3*M))+rad*102.9372+PI;
 const sunC=d=>{const L=eclL(solM(d));return{dec:DEC(L,0),ra:RA(L,0)}};
-function sunTimes(date,lat,lng,h=-0.833){const lw=rad*-lng,phi=rad*lat,d=toDays(date),n=Math.round(d-J0-lw/(2*PI));
+function sunTimes(dW,lat,lng,h=-0.833){const n=new Date(dW);n.setHours(12,0,0,0);const r=sunTimesR(R(n),lat,lng,h);return{noon:W(r.noon),rise:W(r.rise),set:W(r.set)}}
+function sunTimesR(date,lat,lng,h=-0.833){const lw=rad*-lng,phi=rad*lat,d=toDays(date),n=Math.round(d-J0-lw/(2*PI));
   const ds=J0+lw/(2*PI)+n,M=solM(ds),L=eclL(M),dec=DEC(L,0),Jnoon=J2000+ds+0.0053*sin(M)-0.0069*sin(2*L);
   const w=acos((sin(h*rad)-sin(phi)*sin(dec))/(cos(phi)*cos(dec))),a=J0+(w+lw)/(2*PI)+n,Jset=J2000+a+0.0053*sin(M)-0.0069*sin(2*L);
   return{noon:fromJ(Jnoon),rise:fromJ(Jnoon-(Jset-Jnoon)),set:fromJ(Jset)}}
@@ -424,14 +442,14 @@ function moonAlt(date,lat,lng){const lw=rad*-lng,phi=rad*lat,d=toDays(date),c=mo
 function moonIllum(date){const d=toDays(date),s=sunC(d),m=moonC(d),sd=149598000,phi=acos(sin(s.dec)*sin(m.dec)+cos(s.dec)*cos(m.dec)*cos(s.ra-m.ra));
   const inc=atan(sd*sin(phi),m.dist-sd*cos(phi)),ang=atan(cos(s.dec)*sin(s.ra-m.ra),sin(s.dec)*cos(m.dec)-cos(s.dec)*sin(m.dec)*cos(s.ra-m.ra));
   return{fraction:(1+cos(inc))/2,phase:0.5+0.5*inc*(ang<0?-1:1)/PI}}
-function moonTimes(date,lat,lng){const t=new Date(date);t.setHours(0,0,0,0);const hl=h=>new Date(t.valueOf()+h*36e5),hc=0.133*rad;let h0=moonAlt(t,lat,lng)-hc,rise,set;
+function moonTimes(date,lat,lng){const t0=new Date(date);t0.setHours(0,0,0,0);const t=R(t0);const hl=h=>new Date(t.valueOf()+h*36e5),hc=0.133*rad;let h0=moonAlt(t,lat,lng)-hc,rise,set;
   for(let i=1;i<=24;i+=2){const h1=moonAlt(hl(i),lat,lng)-hc,h2=moonAlt(hl(i+1),lat,lng)-hc,a=(h0+h2)/2-h1,b=(h2-h0)/2,xe=-b/(2*a),ye=(a*xe+b)*xe+h1,dd=b*b-4*a*h1;let roots=0,x1=0,x2=0;
     if(dd>=0){const dx=Math.sqrt(dd)/(Math.abs(a)*2);x1=xe-dx;x2=xe+dx;if(Math.abs(x1)<=1)roots++;if(Math.abs(x2)<=1)roots++;if(x1<-1)x1=x2}
     if(roots===1){if(h0<0)rise=i+x1;else set=i+x1}else if(roots===2){rise=i+(ye<0?x2:x1);set=i+(ye<0?x1:x2)}
     if(rise&&set)break;h0=h2}
-  return{rise:rise?hl(rise):null,set:set?hl(set):null}}
+  return{rise:rise?W(hl(rise)):null,set:set?W(hl(set)):null}}
 const phaseName=p=>p<0.03||p>0.97?'New moon':p<0.22?'Waxing crescent':p<0.28?'First quarter':p<0.47?'Waxing gibbous':p<0.53?'Full moon':p<0.72?'Waning gibbous':p<0.78?'Last quarter':'Waning crescent';
-function nextPhase(target){const t=new Date();let prev=moonIllum(t).phase;for(let i=1;i<24*31;i++){const u=new Date(t.valueOf()+i*36e5),p=moonIllum(u).phase;if(target===0.5?(prev<0.5&&p>=0.5):(prev>0.9&&p<0.1))return u;prev=p}return null}
+function nextPhase(target){const t=new Date();let prev=moonIllum(t).phase;for(let i=1;i<24*31;i++){const u=new Date(t.valueOf()+i*36e5),p=moonIllum(u).phase;if(target===0.5?(prev<0.5&&p>=0.5):(prev>0.9&&p<0.1))return W(u);prev=p}return null}
 
 /* ---------- Frost and night analysis ---------- */
 function nightRisk(H,i0,i1){
@@ -448,7 +466,7 @@ function nightRisk(H,i0,i1){
 const LV={hard:['Hard freeze','v-hard'],freeze:['Freeze likely','v-freeze'],frost:['Frost possible','v-frost'],ok:['No frost expected','v-ok']};
 // window for the night ending on the morning of day d (d-1 16:00 → d 10:00)
 function windowIdx(H,start,end,notBefore){const T=H._T;let i0=-1,i1=-1;T.forEach((t,i)=>{if(t>=start&&t<=end&&(!notBefore||t>=notBefore)){if(i0<0)i0=i;i1=i}});return i0<0?null:[i0,i1]}
-function nights(H){const out=[],now=new Date(),today=at(now,0);
+function nights(H){const out=[],now=NOW(),today=at(now,0);
   for(let k=0;k<11;k++){const s=at(addDays(today,k-1),16),e=at(addDays(today,k),10);if(e<=now)continue;
     const w=windowIdx(H,s,e,new Date(now-36e5));if(!w)continue;const r=nightRisk(H,w[0],w[1]);if(r){r.morning=e;r.start=s;out.push(r)}}
   return out}
@@ -461,21 +479,21 @@ async function loadForecast(){
   FC=await getJSON(u);FC.hourly._T=FC.hourly.time.map(pLocal)}
 async function loadArchive(){const key='wx_archive_v1_'+S.lat+'_'+S.lon;
   try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.at<6*864e5){AR=c.d;return}}catch(e){}
-  const u=`https://archive-api.open-meteo.com/v1/archive?latitude=${S.lat}&longitude=${S.lon}&elevation=${S.elevM}&start_date=1991-01-01&end_date=${ymd(addDays(new Date(),-6))}&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=${encodeURIComponent(TZ)}`;
+  const u=`https://archive-api.open-meteo.com/v1/archive?latitude=${S.lat}&longitude=${S.lon}&elevation=${S.elevM}&start_date=1991-01-01&end_date=${ymd(addDays(NOW(),-6))}&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=${encodeURIComponent(TZ)}`;
   AR=(await getJSON(u)).daily;try{localStorage.setItem(key,JSON.stringify({at:Date.now(),d:AR}))}catch(e){}}
 async function loadWU(){if(!S.key){WU=WU1=WU7=null;return}
   const b='https://api.weather.com/v2/pws/observations/',q=`?stationId=${encodeURIComponent(S.station)}&format=json&units=e&numericPrecision=decimal&apiKey=${encodeURIComponent(S.key)}`;
   WU=(await getJSON(b+'current'+q)).observations?.[0]||null;
   try{WU1=(await getJSON(b+'all/1day'+q)).observations||null}catch(e){WU1=null}
   try{WU7=(await getJSON(b+'hourly/7day'+q)).observations||null}catch(e){WU7=null}}
-async function loadAlerts(){const j=await getJSON(`https://api.weather.gov/alerts/active?point=${S.lat},${S.lon}`);AL=(j.features||[]).map(f=>f.properties)}
+async function loadAlerts(){if(L.alerts!=='nws'){AL=[];return}const j=await getJSON(`https://api.weather.gov/alerts/active?point=${S.lat},${S.lon}`);AL=(j.features||[]).map(f=>f.properties)}
 
 /* ---------- Metric explainers (item 4) ---------- */
 const EX={
  hum:{t:'Humidity',g:'Long stretches above about 85% keep leaves wet, which is how late blight on tomatoes and potatoes, gray mold on strawberries, and slug damage get going. Low humidity on a warm day means plants drink faster, so water sooner.',l:'Comfort and health: under about 30% dries skin and airways and builds static; over about 60% indoors feeds mold and dust mites.',w:'It tells you whether disease or thirst is the bigger risk this week.'},
  dew:{t:'Dew point',g:'The best single frost clue. On a still night air rarely cools much below the dew point, because condensing moisture releases heat. A dew point at or under 32°F on a clear night means frost is likely. A high dew point means heavy dew and long leaf wetness, which favors fungus.',l:'The honest measure of mugginess: under 55°F feels fine, over 65°F feels sticky. When air temperature falls to the dew point you get fog and slick roads.',w:'It is one of the inputs to the frost verdict.'},
  wind:{t:'Wind',g:'Wind mixes warmer air down to the ground, so a breezy night rarely frosts and a calm one often does. Steady wind also dries soil and seedlings and can stress tall crops.',l:'Drives wind chill and how cold it feels; matters for burning, ladders and roof work.',w:'Calm versus breezy changes the plant-level frost estimate by several degrees.'},
- gust:{t:'Gusts',g:'Gusts, not average wind, are what flatten corn, snap stakes, tear shade cloth and lift row covers and hoop-house plastic. Over about 30 mph, secure covers before night.',l:'Over about 40 mph in western Washington means falling limbs and power outages; time to charge phones and check the generator.',w:'They tell you when to tie things down.'},
+ gust:{t:'Gusts',g:'Gusts, not average wind, are what flatten corn, snap stakes, tear shade cloth and lift row covers and hoop-house plastic. Over about 30 mph, secure covers before night.',l:'Over about 40 mph usually means falling limbs and power outages; time to charge phones and check the generator.',w:'They tell you when to tie things down.'},
  rain:{t:'Rain today',g:'Most vegetables want roughly an inch of water a week. Count rain toward that before watering. Working soil when it is soggy compacts it, so wait a day or two after heavy rain.',l:'Flooding, slick roads, gutters and drainage; good to know before outdoor work.',w:'It is your watering decision.'},
  pres:{t:'Pressure',g:'Falling pressure means a storm is coming: cover or secure things early. Rising pressure means clearing skies, and the first clear, calm night after a storm is often the coldest one.',l:'The oldest forecasting tool: a fast drop signals wind and rain within hours. Some people notice joint pain or headaches with big swings.',w:'Its trend warns you a few hours before the forecast changes.'}};
 let openEx=null;
@@ -488,7 +506,7 @@ $('tiles').addEventListener('click',ev=>{const b=ev.target.closest('.tile');if(!
   document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-expanded',String(t.dataset.ex===openEx)));showEx()});
 
 /* ---------- Rendering ---------- */
-function presTrend(){if(!FC)return'';const H=FC.hourly,now=new Date();let i=H._T.findIndex(t=>t>now);if(i<4)return'';
+function presTrend(){if(!FC)return'';const H=FC.hourly,now=NOW();let i=H._T.findIndex(t=>t>now);if(i<4)return'';
   const d=(H.pressure_msl[i]-H.pressure_msl[i-4])/33.8639;return d>0.02?' ↑':d<-0.02?' ↓':' →'}
 function renderNow(){let temp,cond='',src,vals;
   if(WU){const im=WU.imperial||{};temp=im.temp;const t=WU.obsTimeLocal?pLocal(WU.obsTimeLocal):null;
@@ -507,7 +525,7 @@ function renderNow(){let temp,cond='',src,vals;
 function tempAt(t){const H=FC.hourly;let b=-1,bd=1e15;H._T.forEach((x,i)=>{const d=Math.abs(x-t);if(d<bd&&H.temperature_2m[i]!=null){bd=d;b=i}});return b<0?null:H.temperature_2m[b]}
 function codeAt(t){const H=FC.hourly;let b=0,bd=1e15;H._T.forEach((x,i)=>{const d=Math.abs(x-t);if(d<bd){bd=d;b=i}});return b}
 // sunrise, two upcoming 2-hour slots, sunset: today's pair until sunset, then tomorrow's
-function renderNowSide(){if(!FC)return;const el=$('nowSide'),H=FC.hourly,now=new Date();
+function renderNowSide(){if(!FC)return;const el=$('nowSide'),H=FC.hourly,now=NOW();
   let day=now,st=sunTimes(now,S.lat,S.lon);if(st.set<now){day=addDays(now,1);st=sunTimes(day,S.lat,S.lon)}
   const slots=[];for(let h=1;slots.length<2&&h<24;h++){const t=new Date(now);t.setMinutes(0,0,0);t.setHours(t.getHours()+h);if(t.getHours()%2===0)slots.push(t)}
   const row=(lab,t,k)=>{const v=tempAt(t);return`<div><span>${lab}</span>${icon(k)}<b style="color:${rampColor(v)}">${r0(v)}°</b></div>`};
@@ -515,7 +533,7 @@ function renderNowSide(){if(!FC)return;const el=$('nowSide'),H=FC.hourly,now=new
   const tag=day===now?'':' tmrw';
   el.className='nowSide ns-hours';
   el.innerHTML=row(`<em>Sunrise${tag}</em>${esc(tFmt(st.rise))}`,st.rise,'sunrise')+slots.map(t=>row(esc(hFmt(t)),t,wk(t))).join('')+row(`<em>Sunset${tag}</em>${esc(tFmt(st.set))}`,st.set,'sunset')}
-function renderHiLo(){if(!FC)return;const H=FC.hourly,D=FC.daily,now=new Date(),today=at(now,0);
+function renderHiLo(){if(!FC)return;const H=FC.hourly,D=FC.daily,now=NOW(),today=at(now,0);
   // last night: if before 6am, the night ending yesterday morning; else the night ending this morning (so far)
   const endDay=now.getHours()<6?addDays(today,-1):today,s=at(addDays(endDay,-1),16),e=at(endDay,10),until=e<now?e:now;
   let low=null,src='';
@@ -529,12 +547,12 @@ function renderHiLo(){if(!FC)return;const H=FC.hourly,D=FC.daily,now=new Date(),
   const tn=tonightOf(nights(H));
   if(tn){$('nextLow').textContent=r0(tn.air)+'°';tcol($('nextLow'),tn.air);$('nextLowSrc').textContent='around '+hFmt(tn.at)}}
 
-function tonightOf(N){const now=new Date();return now.getHours()<6?N[0]:(N.find(n=>ymd(n.start)===ymd(now))||N[0])}
+function tonightOf(N){const now=NOW();return now.getHours()<6?N[0]:(N.find(n=>ymd(n.start)===ymd(now))||N[0])}
 
 const RAMP=[[10,[96,72,210]],[20,[52,104,235]],[28,[64,146,255]],[32,[79,200,255]],[38,[72,214,204]],[45,[89,217,142]],[55,[164,222,82]],[65,[255,220,70]],[75,[255,170,50]],[85,[255,112,48]],[95,[230,50,40]]];
 const tcol=(el,t)=>{if(el)el.style.color=t==null||isNaN(t)?'':rampColor(t)};
 function rampColor(t){if(t<=RAMP[0][0])return`rgb(${RAMP[0][1]})`;for(let i=1;i<RAMP.length;i++){const[a,ca]=RAMP[i-1],[b,cb]=RAMP[i];if(t<=b){const f=(t-a)/(b-a);return`rgb(${ca.map((c,j)=>Math.round(c+(cb[j]-c)*f)).join(',')})`}}return`rgb(${RAMP[RAMP.length-1][1]})`}
-function renderNightBar(n){const D=FC.daily,now=new Date();
+function renderNightBar(n){const D=FC.daily,now=NOW();
   const set=sunTimes(n.start,S.lat,S.lon).set,rise=sunTimes(n.morning,S.lat,S.lon).rise;
   const afterSet=now>set,hiDay=afterSet?n.morning:n.start,di=D.time.indexOf(ymd(hiDay)),hi=D.temperature_2m_max[di];
   const tSet=tempAt(set),tRise=tempAt(rise),lo=Math.min(n.air,n.plant,tRise??99),top=Math.max(hi,tSet??-99);
@@ -547,7 +565,7 @@ function renderNightBar(n){const D=FC.daily,now=new Date();
     ${tSet!=null&&!afterSet?lab(tSet,'up',`<i>Sunset</i> ${esc(tFmt(set))} · ${r0(tSet)}°`):''}
     ${tRise!=null?lab(tRise,'dn',`<i>Sunrise</i> ${esc(tFmt(rise))} · ${r0(tRise)}°`):''}</div>
     <div class="nb-end hi">${afterSet?"Tomorrow's high":"Today's high"}<b style="color:${rampColor(hi)}">${r0(hi)}°</b>${afterSet?esc(wkFmt(hiDay)):'forecast'}</div></div>`}
-function renderTonight(){if(!FC)return;const now=new Date(),n=tonightOf(nights(FC.hourly));if(!n)return;
+function renderTonight(){if(!FC)return;const now=NOW(),n=tonightOf(nights(FC.hourly));if(!n)return;
   const[lab,cls]=LV[n.level],v=$('tnVerdict');v.textContent=lab;v.className='verdict '+cls;
   $('tnLab').textContent=(n.start<=now?'Rest of tonight':'Tonight')+' · '+wkFmt(n.start)+' night';
   const frosty=n.level!=='ok'&&SEV[n.wx.k]<=3.5;
@@ -565,7 +583,7 @@ function renderTonight(){if(!FC)return;const now=new Date(),n=tonightOf(nights(F
   if(n.level!=='ok'&&n.dew!=null)why+=n.dew<n.plant-2?` Dew point is low (${r0(n.dew)}°): expect a dry freeze with little visible frost, but tender plants still get hurt.`:` Dew point ${r0(n.dew)}°: expect white frost on leaves and covers.`;
   $('tnWhy').textContent=why}
 
-function renderDays(){if(!FC)return;const D=FC.daily,H=FC.hourly,N=nights(H),today=ymd(new Date());let html='';
+function renderDays(){if(!FC)return;const D=FC.daily,H=FC.hourly,N=nights(H),today=ymd(NOW());let html='';
   D.time.forEach((ds,i)=>{if(ds<today)return;const d=pLocal(ds),nt=N.find(n=>ymd(n.start)===ds);
     let fl=null;H._T.forEach((t,j)=>{if(ymd(t)===ds&&(H.precipitation_probability[j]??0)>=30&&H.freezing_level_height[j]!=null){const f=H.freezing_level_height[j]*3.281-1000;fl=fl==null?f:Math.min(fl,f)}});
     const w=wxKind(D.weather_code[i],{rain:D.rain_sum[i],snow:D.snowfall_sum[i],gust:D.wind_gusts_10m_max[i]});
@@ -584,7 +602,7 @@ function chart(fig,{draw,tip}){const svg=fig.querySelector('svg'),tp=fig.querySe
       tp.textContent=t;tp.style.display='block';const w=tp.offsetWidth;tp.style.left=Math.max(0,Math.min(b.width-w,x-w/2))+'px';tp.style.top=Math.max(0,y-44)+'px'};
     svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',()=>tp.style.display='none')}}
 
-function render48(){if(!FC)return;const H=FC.hourly,now=new Date();
+function render48(){if(!FC)return;const H=FC.hourly,now=NOW();
   const idx=H._T.map((t,i)=>({t,i})).filter(o=>o.t>=new Date(now-36e5)&&o.t<=new Date(+now+48*36e5));if(idx.length<3)return;
   chart($('h48'),{draw(svg,W,Hh){const ml=34,mr=8,mt=22,mb=26,ink=css('--snow'),mute=css('--mute'),fr=css('--holo'),red=css('--red'),line=css('--line');
     const temps=idx.flatMap(o=>[H.temperature_2m[o.i],H.dew_point_2m[o.i]]).filter(v=>v!=null);
@@ -602,20 +620,20 @@ function render48(){if(!FC)return;const H=FC.hourly,now=new Date();
     tip(st,px){const k=Math.round((px-st.x(0))/((st.x(1)-st.x(0))||1));if(k<0||k>=idx.length)return null;const i=idx[k].i,t=idx[k].t;
       return `${wkFmt(t)} ${hFmt(t)} · ${r0(H.temperature_2m[i])}° · dew ${r0(H.dew_point_2m[i])}° · cloud ${r0(H.cloud_cover[i])}% · wind ${r0(H.wind_speed_10m[i])} mph${H.snowfall[i]>0?' · snow '+r1(H.snowfall[i])+' in':''}${H.rain[i]>0?' · rain '+r1(H.rain[i])+' in':''}`}})}
 
-function renderSky(){const now=new Date(),st=sunTimes(now,S.lat,S.lon),sy=sunTimes(addDays(now,-1),S.lat,S.lon),dawn=sunTimes(now,S.lat,S.lon,-6);
+function renderSky(){const now=NOW(),st=sunTimes(now,S.lat,S.lon),sy=sunTimes(addDays(now,-1),S.lat,S.lon),dawn=sunTimes(now,S.lat,S.lon,-6);
   const len=(st.set-st.rise)/6e4,dl=len-(sy.set-sy.rise)/6e4;
   $('sunSub').textContent=`Day length ${Math.floor(len/60)} h ${Math.round(len%60)} min, ${dl>=0?'gaining':'losing'} ${Math.abs(dl).toFixed(1)} min a day.`;
   $('sunStat').innerHTML=[['Sunrise',tFmt(st.rise),'rs'],['Sunset',tFmt(st.set),'rs'],['First light',tFmt(dawn.rise)],['Last light',tFmt(dawn.set)],['Solar noon',tFmt(st.noon)],['Sun height at noon',r0(90-S.lat+DEC(eclL(solM(toDays(st.noon))),0)/rad)+'°']].map(([k,v,c])=>`<div class="${c||''}">${esc(k)}<b>${esc(v)}</b></div>`).join('');
-  const il=moonIllum(now),mt=moonTimes(now,S.lat,S.lon),nf=nextPhase(0.5),nn=nextPhase(0);
+  const il=moonIllum(new Date()),mt=moonTimes(now,S.lat,S.lon),nf=nextPhase(0.5),nn=nextPhase(0);
   $('moonSub').textContent=`${phaseName(il.phase)}, ${r0(il.fraction*100)}% lit.`;
   $('moonStat').innerHTML=[['Moonrise',mt.rise?tFmt(mt.rise):'none today'],['Moonset',mt.set?tFmt(mt.set):'none today'],['Next full',nf?dFmt(nf):'--'],['Next new',nn?dFmt(nn):'--']].map(([k,v])=>`<div>${esc(k)}<b>${esc(v)}</b></div>`).join('');
   const cx=55,cy=55,r=46,p=il.phase,k=cos(2*PI*p),right=p<0.5,rx=Math.abs(k)*r,s2=right?(k>0?0:1):(k>0?1:0);
   $('moonSvg').innerHTML=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#16233a"/><path d="M${cx},${cy-r} A${r},${r} 0 0 ${right?1:0} ${cx},${cy+r} A${rx.toFixed(2)},${r} 0 0 ${s2} ${cx},${cy-r}Z" fill="#eef3ff" style="filter:drop-shadow(0 0 8px #cfe3ff)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#4fd8ff55"/>`}
 
 function series(){const m=new Map();if(AR)AR.time.forEach((t,i)=>m.set(t,{hi:AR.temperature_2m_max[i],lo:AR.temperature_2m_min[i],sn:AR.snowfall_sum[i]||0}));
-  if(FC){const D=FC.daily,today=ymd(new Date());D.time.forEach((t,i)=>{if(t<today&&!m.has(t))m.set(t,{hi:D.temperature_2m_max[i],lo:D.temperature_2m_min[i],sn:D.snowfall_sum[i]||0})})}return m}
+  if(FC){const D=FC.daily,today=ymd(NOW());D.time.forEach((t,i)=>{if(t<today&&!m.has(t))m.set(t,{hi:D.temperature_2m_max[i],lo:D.temperature_2m_min[i],sn:D.snowfall_sum[i]||0})})}return m}
 
-function renderFreeze(){if(!AR)return;const M=series(),years={},now=new Date(),cy=now.getFullYear();
+function renderFreeze(){if(!AR)return;const M=series(),years={},now=NOW(),cy=now.getFullYear();
   for(const[t,v]of M){if(v.lo==null)continue;const y=+t.slice(0,4),mo=+t.slice(5,7)-1,d=+t.slice(8,10),doy=doyOf(mo,d);
     const Y=years[y]||(years[y]={y,spring:null,spring28:null,fall:null,fall28:null,fallLo:null});
     if(mo<6||(mo===6&&d<=15)){if(v.lo<=32)Y.spring=doy;if(v.lo<=28)Y.spring28=doy}else{if(v.lo<=32&&Y.fall==null){Y.fall=doy;Y.fallLo=v.lo}if(v.lo<=28&&Y.fall28==null)Y.fall28=doy}}
@@ -633,7 +651,7 @@ function renderFreeze(){if(!AR)return;const M=series(),years={},now=new Date(),c
     svg.innerHTML=s;return{mt,rh}},
     tip(st,px,py){const Y=show[Math.floor((py-st.mt)/st.rh)];if(!Y)return null;return `${Y.y}: last freeze ${Y.spring?doyLabel(Y.spring):'none'}, first freeze ${Y.fall?doyLabel(Y.fall):(Y.y===cy?'not yet':'none')}${Y.spring&&Y.fall?' · '+(Y.fall-Y.spring)+' days':''}`}})}
 
-function renderHistory(){if(!AR)return;const M=series(),now=new Date(),today=doyOf(now.getMonth(),now.getDate());
+function renderHistory(){if(!AR)return;const M=series(),now=NOW(),today=doyOf(now.getMonth(),now.getDate());
   const norm=d=>{let hs=[],ls=[];for(const[t,v]of M){const y=+t.slice(0,4);if(y<1991||y>2020)continue;let df=Math.abs(doyOf(+t.slice(5,7)-1,+t.slice(8,10))-d);df=Math.min(df,365-df);if(df<=3){hs.push(v.hi);ls.push(v.lo)}}
     const av=a=>a.reduce((p,c)=>p+c,0)/(a.length||1);return{hi:av(hs),lo:av(ls)}};
   let rLo={v:99},rHi={v:-99};for(const[t,v]of M){if(doyOf(+t.slice(5,7)-1,+t.slice(8,10))!==today)continue;if(v.lo<rLo.v)rLo={v:v.lo,y:t.slice(0,4)};if(v.hi>rHi.v)rHi={v:v.hi,y:t.slice(0,4)}}
@@ -661,8 +679,8 @@ function renderHistory(){if(!AR)return;const M=series(),now=new Date(),today=doy
     s+=`<line x1="${ml}" x2="${W-mr}" y1="${y(avg)}" y2="${y(avg)}" stroke="${mute}" stroke-dasharray="4 4"/>`;svg.innerHTML=s;return{x,bw}},
     tip(st,px){const o=list[Math.floor((px-st.x(0))/st.bw)];return o?`Winter ${lbl(o.k)}: ${r1(o.v)} in${o.k===cyS?' so far':''}`:null}})}
 
-function renderAlerts(){$('alerts').innerHTML=AL.map(a=>`<div class="alert"><b>${esc(a.event)}</b>${a.ends||a.expires?' until '+esc(new Date(a.ends||a.expires).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})):''}. ${esc(a.headline||'')}</div>`).join('')}
-function stamp(){const live=!!WU;$('updated').innerHTML=`<span class="dot ${live?'':'off'}"></span>${live?'Station live':'Station key not set'} · updated ${esc(tFmt(new Date()))}`}
+function renderAlerts(){$('alerts').innerHTML=AL.map(a=>`<div class="alert"><b>${esc(a.event)}</b>${a.ends||a.expires?' until '+esc(W(new Date(a.ends||a.expires)).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})):''}. ${esc(a.headline||'')}</div>`).join('')}
+function stamp(){const live=!!WU;$('updated').innerHTML=`<span class="dot ${live?'':'off'}"></span>${live?'Station live':'Station key not set'} · updated ${esc(tFmt(NOW()))}${SH()?' '+esc(L.name)+' time':''}`}
 
 async function run(name,fn,after,statusEl){try{await fn();after.forEach(f=>{try{f()}catch(e){console.error(name,e)}});if(statusEl){$(statusEl).textContent='';$(statusEl).className='status'}}
   catch(e){console.error(name,e);if(statusEl){const el=$(statusEl);el.textContent=`Could not load ${name}: ${e.message}. Retrying on the next refresh.`;el.className='status err'}}}
@@ -671,7 +689,9 @@ const refreshForecast=async()=>{await run('forecast',loadForecast,[renderNow,ren
 const refreshArchive=()=>run('history',loadArchive,[renderFreeze,renderHistory],'arStatus');
 const refreshAlerts=()=>run('alerts',loadAlerts,[renderAlerts]);
 
-function boot(){$('ftStation').textContent=S.station;renderSky();
+function boot(){$('ftStation').textContent=S.station;document.title=L.name;$('locName').textContent=L.name;$('ftDesc').textContent=S.station===L.station?L.stationDesc:L.place;
+  if(L.alerts!=='nws')$('ftAlerts').textContent='Official weather warnings are only shown for US locations.';
+  document.querySelectorAll('.apptabs a[data-loc]').forEach(a=>{if(a.dataset.loc===LID)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderSky();
   refreshForecast().then(refreshArchive);refreshFast();refreshAlerts();
   setInterval(refreshFast,5*60e3);setInterval(refreshForecast,30*60e3);setInterval(refreshAlerts,15*60e3);setInterval(()=>{renderSky();renderNowSide()},10*60e3);setInterval(refreshArchive,24*36e5);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refreshFast();refreshForecast();refreshAlerts();renderSky()}})}
@@ -682,7 +702,7 @@ $('sCancel').addEventListener('click',()=>dlg.close());
 $('setForm').addEventListener('submit',ev=>{ev.preventDefault();S.key=$('sKey').value.trim();S.station=$('sStation').value.trim().toUpperCase()||DEF.station;
   const o=parseFloat($('sOffset').value);S.offset=isNaN(o)?DEF.offset:Math.max(0,Math.min(10,o));
   const ll=$('sLat').value.split(',').map(Number);if(ll.length===2&&!ll.some(isNaN)){S.lat=ll[0];S.lon=ll[1]}
-  try{localStorage.setItem('wx_settings',JSON.stringify(S))}catch(e){}dlg.close();$('ftStation').textContent=S.station;refreshFast();refreshForecast().then(refreshArchive);renderSky()});
+  saveSettings();dlg.close();$('ftStation').textContent=S.station;refreshFast();refreshForecast().then(refreshArchive);renderSky()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{});
 window.WX={icon,wxKind,nights};
 boot();

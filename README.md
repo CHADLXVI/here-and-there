@@ -7,9 +7,14 @@ Live time and weather in two places at once — built to keep track of what time
 ## New Offline version.
 -no wether
 
-## Logan Hill Outpost tab
+## Logan Hill and Paris tabs
 
-The **Outpost** tab at the top opens a second page, [`/outpost/`](https://chadlxvi.github.io/here-and-there/outpost/): a garden weather dashboard for Chehalis, WA, with live readings from Weather Underground station KWACHEHA29, a plant-level frost forecast, a 10-day outlook, sunrise and sunset, freeze dates since 1991 and snowfall history. Its code lives in `outpost/index.html`. The station's API key is entered in the page's Settings and kept only in the browser, never in this repo.
+Two more tabs at the top open a garden-weather dashboard for each location, from the same page (`outpost/index.html`):
+
+- **Logan Hill** — [`/outpost/`](https://chadlxvi.github.io/here-and-there/outpost/): Chehalis, WA, Weather Underground station KWACHEHA29.
+- **Paris** — [`/outpost/?loc=paris`](https://chadlxvi.github.io/here-and-there/outpost/?loc=paris): central Paris, Weather Underground station IPARIS18204.
+
+Each shows live station readings, a plant-level frost forecast, a 10-day outlook, sunrise and sunset, freeze dates since 1991 and snowfall history, all in that location's own local time. The Weather Underground API key is entered once in Settings and kept only in the browser, never in this repo; the station, frost offset and position are set per location.
 
 ## What it shows
 
