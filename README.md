@@ -7,6 +7,10 @@ Live time and weather in two places at once — built to keep track of what time
 ## New Offline version.
 -no wether
 
+## Logan Hill Outpost tab
+
+The **Outpost** tab at the top opens a second page, [`/outpost/`](https://chadlxvi.github.io/here-and-there/outpost/): a garden weather dashboard for Chehalis, WA, with live readings from Weather Underground station KWACHEHA29, a plant-level frost forecast, a 10-day outlook, sunrise and sunset, freeze dates since 1991 and snowfall history. Its code lives in `outpost/index.html`. The station's API key is entered in the page's Settings and kept only in the browser, never in this repo.
+
 ## What it shows
 
 - **Two live clocks**, in 12-hour and 24-hour at the same time

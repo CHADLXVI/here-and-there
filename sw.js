@@ -9,11 +9,12 @@
  * state, which is the truth.
  */
 
-var CACHE = "here-and-there-v14";
+var CACHE = "here-and-there-v15";
 
 var SHELL = [
   "./",
   "./index.html",
+  "./outpost/",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
@@ -54,22 +55,30 @@ self.addEventListener("fetch", function (e) {
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
 
-  // Weather and city search: live or not at all.
+  // Weather, station readings, alerts and city search: live or not at all.
   if (url.hostname.indexOf("open-meteo.com") !== -1) return;
+  if (url.hostname.indexOf("weather.com") !== -1) return;
+  if (url.hostname.indexOf("weather.gov") !== -1) return;
 
   // The page itself: network first, so a new deploy is picked up straight
   // away when online, and the cached copy answers when offline.
   if (req.mode === "navigate") {
+    // Each page (Here and There, Outpost) is cached under its own address,
+    // so offline you get back the page you asked for.
+    var onOutpost = url.pathname.indexOf("/outpost") !== -1;
+    var key = onOutpost ? "./outpost/" : "./index.html";
     e.respondWith(
       fetch(req)
         .then(function (res) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put("./index.html", copy); });
+          if (res.ok) {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (c) { c.put(key, copy); });
+          }
           return res;
         })
         .catch(function () {
-          return caches.match("./index.html").then(function (hit) {
-            return hit || caches.match("./");
+          return caches.match(key).then(function (hit) {
+            return hit || caches.match(onOutpost ? "./outpost/index.html" : "./");
           });
         })
     );

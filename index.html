@@ -375,6 +375,18 @@ button.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .clock .big{font-size:2.5rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- app tabs (shared with the Outpost page) ---------- */
+.apptabs{display:inline-flex;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow);flex:0 0 auto}
+.apptabs a{font-size:.82rem;font-weight:600;color:var(--ink-2);text-decoration:none;padding:5px 13px;border-radius:999px;white-space:nowrap;line-height:1.3}
+.apptabs a:hover{color:var(--accent)}
+.apptabs a[aria-current=page]{background:var(--accent);color:#fff}
+.apptabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:620px){
+  .top{flex-wrap:wrap}
+  .apptabs{order:-1;width:100%}
+  .apptabs a{flex:1;text-align:center;padding:7px 10px}
+}
 </style>
 </head>
 <body>
@@ -384,6 +396,10 @@ button.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="brand">
       <h1>Here and There</h1>
     </div>
+    <nav class="apptabs" aria-label="Switch app">
+      <a href="./" aria-current="page">Here &amp; There</a>
+      <a href="outpost/">Outpost</a>
+    </nav>
     <div class="top-actions" aria-live="polite">
       <span class="offset-pill">
         <span class="num" id="offsetVal">&mdash;</span>
