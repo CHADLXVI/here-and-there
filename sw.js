@@ -9,12 +9,13 @@
  * state, which is the truth.
  */
 
-var CACHE = "here-and-there-v18";
+var CACHE = "here-and-there-v19";
 
 var SHELL = [
   "./",
   "./index.html",
   "./outpost/",
+  "./outpost/paris-sky.svg",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",

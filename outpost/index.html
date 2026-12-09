@@ -10,24 +10,25 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Here &amp; There">
 <link rel="manifest" href="../manifest.webmanifest">
+<script>if(/[?&]loc=paris\b/.test(location.search))document.documentElement.classList.add("paris")</script>
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;500;600;700&family=Archivo:wght@700&family=Playfair+Display:ital,wght@1,600;1,700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a frontier outpost's command console — calm, exact, glanceable, a little cinematic.
    IDEA: the outpost's sensor bay: holographic panels reading the sky above the garden.
    PICTURE: a large animated weather hologram for tonight, beside the frost verdict.
    COLOUR and TYPE: deep space black, hologram cyan, signal amber, alarm red; Orbitron for readouts, Exo 2 for text.
    LAYOUT: console header, hero (now + tonight), long-range strip, scans, stellar data, freeze log, archive. */
-:root{color-scheme:dark;--bg:#04060c;--ink:#e3eefc;--mute:#8fa6c0;--line:#1b2a40;--panel:#0a1322cc;--panel2:#0d1a2e;
+:root{color-scheme:dark;--readout:Orbitron,"Exo 2",sans-serif;--bg:#04060c;--ink:#e3eefc;--mute:#8fa6c0;--line:#1b2a40;--panel:#0a1322cc;--panel2:#0d1a2e;
   --holo:#4fd8ff;--holo2:#1d7fa8;--amber:#ffc83d;--red:#ff4d3d;--grow:#59d98e;--snow:#f2f8ff;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 "Exo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-h1,h2,.num{font-family:Orbitron,"Exo 2",sans-serif;letter-spacing:.02em}
+h1,h2,.num{font-family:var(--readout);letter-spacing:.02em}
 h2{font-size:clamp(18px,2.4vw,24px);line-height:1.15;margin:0 0 4px;color:var(--amber);font-weight:800}
 .sub{color:var(--mute);margin:0 0 16px;font-size:14px}
 .band{padding:clamp(18px,3.5vw,40px) max(4vw,16px);padding-left:max(4vw,16px,var(--safe-l));padding-right:max(4vw,16px,var(--safe-r))}
@@ -48,15 +49,15 @@ button,input{font:inherit}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(14px,2.5vw,28px)}
 @media(max-width:800px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
 .lab{font-size:12px;color:var(--holo);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.big{font:800 clamp(64px,10vw,108px)/1 Orbitron,sans-serif;color:var(--snow);text-shadow:0 0 28px #4fd8ff55;margin:6px 0 2px}
+.big{font:800 clamp(64px,10vw,108px)/1 var(--readout);color:var(--snow);text-shadow:0 0 28px #4fd8ff55;margin:6px 0 2px}
 .cond{font-size:18px;margin:0 0 14px;color:var(--ink)}
 .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .hl div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--mute);line-height:1.3}
-.hl b{display:block;font:800 clamp(22px,3vw,28px)/1.15 Orbitron,sans-serif;color:var(--ink);margin:4px 0 2px;white-space:nowrap}
+.hl b{display:block;font:800 clamp(22px,3vw,28px)/1.15 var(--readout);color:var(--ink);margin:4px 0 2px;white-space:nowrap}
 .hl .lo b{color:var(--holo)}.hl .hi b{color:var(--amber)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tile{text-align:left;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--mute);font-size:12px;cursor:pointer;min-height:58px}
-.tile b{display:block;font:700 17px Orbitron,sans-serif;color:var(--ink);white-space:nowrap}
+.tile b{display:block;font:700 17px var(--readout);color:var(--ink);white-space:nowrap}
 .tile[aria-expanded=true]{border-color:var(--holo);background:#4fd8ff12}
 .tile .q{float:right;color:var(--holo);font-weight:700}
 .explain{margin-top:10px;background:var(--panel2);border-left:3px solid var(--holo);border-radius:8px;padding:12px 14px;font-size:14px;display:none}
@@ -70,7 +71,7 @@ button,input{font:inherit}
 .holo{position:relative;aspect-ratio:1;max-width:260px;width:100%;margin:0 auto}
 .holo::after{content:"";position:absolute;left:12%;right:12%;bottom:-2%;height:10%;border-radius:50%;background:radial-gradient(#4fd8ff55,transparent 70%)}
 .holo svg{width:100%;height:100%;filter:drop-shadow(0 0 10px #4fd8ff66)}
-.verdict{font:800 clamp(26px,4.2vw,44px)/1.05 Orbitron,sans-serif;margin:6px 0 8px}
+.verdict{font:800 clamp(26px,4.2vw,44px)/1.05 var(--readout);margin:6px 0 8px}
 .v-hard{color:var(--red);text-shadow:0 0 18px #ff4d3d66}.v-freeze{color:#ff7a5c;text-shadow:0 0 18px #ff4d3d44}.v-frost{color:var(--holo);text-shadow:0 0 18px #4fd8ff55}.v-ok{color:var(--grow)}
 .wxline{font-size:17px;color:var(--ink)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -87,9 +88,9 @@ button,input{font:inherit}
 .days{display:grid;grid-template-columns:repeat(10,minmax(106px,1fr));gap:8px;padding-bottom:6px}
 .day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;text-align:center}
 .day.f-hard,.day.f-freeze{border-color:var(--red);box-shadow:0 0 14px #ff4d3d33}.day.f-frost{border-color:var(--holo);box-shadow:0 0 14px #4fd8ff22}
-.day .dn{font:700 14px Orbitron,sans-serif;color:var(--amber)}
+.day .dn{font:700 14px var(--readout);color:var(--amber)}
 .day svg{width:58px;height:58px;display:block;margin:4px auto;filter:drop-shadow(0 0 6px #4fd8ff55)}
-.day .t{font:800 19px Orbitron,sans-serif;white-space:nowrap}.day .t b{font-weight:800}.day .t span{color:var(--holo);font-weight:600;font-size:15px}
+.day .t{font:800 19px var(--readout);white-space:nowrap}.day .t b{font-weight:800}.day .t span{color:var(--holo);font-weight:600;font-size:15px}
 .day .w{min-height:2.6em;line-height:1.3}
 .tag{display:inline-block;border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:600;margin-top:4px}
 .tg-hard,.tg-freeze{background:#ff4d3d26;color:#ff9b88}.tg-frost{background:#4fd8ff1f;color:var(--holo)}.tg-snow{background:#f2f8ff1a;color:var(--snow)}
@@ -101,11 +102,11 @@ button,input{font:inherit}
 .sky{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
 .sky>svg{width:104px;height:104px}
 .stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat div{font-size:12px;color:var(--mute)}.stat b{display:block;font:700 18px Orbitron,sans-serif;color:var(--ink);white-space:nowrap}
+.stat div{font-size:12px;color:var(--mute)}.stat b{display:block;font:700 18px var(--readout);color:var(--ink);white-space:nowrap}
 .fz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
 @media(max-width:700px){.fz{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fz div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:var(--mute)}
-.fz b{display:block;font:800 clamp(18px,2.4vw,24px) Orbitron,sans-serif;color:var(--amber);white-space:nowrap;margin:2px 0}
+.fz b{display:block;font:800 clamp(18px,2.4vw,24px) var(--readout);color:var(--amber);white-space:nowrap;margin:2px 0}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}th{color:var(--holo);font-weight:600}
@@ -127,7 +128,7 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 .ns-hours{display:grid;gap:4px}
 .ns-hours em{display:block;font-style:normal;font-size:10.5px;color:var(--amber);letter-spacing:.04em;line-height:1.1}
 .ns-hours div{display:grid;grid-template-columns:62px 30px minmax(0,1fr);align-items:center;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:3px}
-.ns-hours svg{width:28px;height:28px}.ns-hours b{font:700 16px Orbitron,sans-serif;color:var(--ink);text-align:right}
+.ns-hours svg{width:28px;height:28px}.ns-hours b{font:700 16px var(--readout);color:var(--ink);text-align:right}
 .ns-dial svg{width:100%;height:auto;display:block}
 .stat .rs{display:none}
 .ns-dial p{margin:2px 0 0;text-align:center;font-size:12px;color:var(--mute)}
@@ -140,7 +141,7 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 }
 .nb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:12px 0 2px}
 .nb-end{font-size:11.5px;color:var(--mute);line-height:1.25;white-space:nowrap}.nb-end.hi{text-align:right}
-.nb-end b{display:block;font:800 20px Orbitron,sans-serif}.nb-end.lo b{color:var(--holo)}.nb-end.hi b{color:var(--amber)}
+.nb-end b{display:block;font:800 20px var(--readout)}.nb-end.lo b{color:var(--holo)}.nb-end.hi b{color:var(--amber)}
 .nb-track{position:relative;height:64px}
 .nb-bar{position:absolute;left:0;right:0;top:26px;height:12px;border-radius:6px;box-shadow:0 0 12px #4fd8ff33}
 .nb-m{position:absolute;top:18px;width:2px;height:28px;background:#fff;box-shadow:0 0 6px #fff;transform:translateX(-1px)}
@@ -194,12 +195,41 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 
 /* app tabs (shared with Here and There) */
 .topR{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.apptabs{display:inline-flex;gap:2px;border:1px solid #4fd8ff66;border-radius:999px;padding:3px;background:#4fd8ff0d}
-.apptabs a{font-size:13px;font-weight:600;color:var(--holo);text-decoration:none;padding:6px 14px;border-radius:999px;white-space:nowrap;line-height:1.3}
-.apptabs a[aria-current=page]{background:var(--amber);color:#04060c}
-.apptabs a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* app buttons: each place keeps its own colour on every page */
+.apptabs{display:flex;gap:8px;background:none;border:0;padding:0;box-shadow:none;flex:0 0 auto}
+.apptabs a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 15px;border-radius:12px;font-family:"Archivo","Exo 2",system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.01em;color:#fff;text-decoration:none;white-space:nowrap;line-height:1.2;border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 0 rgba(0,0,0,.28),0 8px 18px -8px rgba(0,0,0,.55);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+.apptabs a svg{width:17px;height:17px;flex:none}
+.apptabs a:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.apptabs a:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.apptabs a.t-ht{background:linear-gradient(#5a4fd6,#3f34aa)}
+.apptabs a.t-lh{background:linear-gradient(#2f8a5f,#1d5d40)}
+.apptabs a.t-pa{background:linear-gradient(#c2557f,#86304f)}
+.apptabs a[aria-current=page]{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(0,0,0,.25),0 8px 18px -8px rgba(0,0,0,.55);cursor:default}
+.apptabs a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+
 .gear{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
-@media(max-width:600px){.top{flex-wrap:wrap}.topR{order:-1;width:100%;flex-wrap:nowrap;gap:8px}.apptabs{flex:1}.apptabs a{flex:1;text-align:center;padding:8px 4px;font-size:12.5px}#openSettings{padding:0 11px}#openSettings .lbl{display:none}.gear{margin:0}}
+@media(max-width:600px){.top{flex-wrap:wrap}.topR{order:-1;width:100%;flex-wrap:nowrap;gap:8px}.apptabs{flex:1;gap:6px}.apptabs a{flex:1;padding:9px 3px;font-size:12px;gap:4px}.apptabs a svg{width:14px;height:14px}#openSettings{padding:0 11px}#openSettings .lbl{display:none}.gear{margin:0}}
+
+/* ---------- Paris: dusk over the rooftops, rose and champagne ---------- */
+html.paris{--bg:#140b1d;--ink:#fbeff3;--mute:#d2b4c2;--line:#4a2f45;--panel:#1d1024bf;--panel2:#2a1830cc;--holo:#f6a9bf;--amber:#f0cf8a;--grow:#7fd6a0;--readout:"Jost","Exo 2",sans-serif}
+html.paris body{font-family:"Jost","Exo 2",system-ui,sans-serif}
+html.paris #stars{display:none}
+.parisbg{display:none}
+html.paris .parisbg{display:block;position:fixed;inset:-24px;z-index:-1;pointer-events:none;background:#140b1d url(paris-sky.svg) center bottom/cover no-repeat;filter:blur(7px) saturate(1.1)}
+html.paris .parisbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,11,29,.55),rgba(20,11,29,.25) 40%,rgba(20,11,29,.55))}
+html.paris h1,html.paris h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;letter-spacing:0}
+html.paris .top h1{font-size:clamp(28px,3.6vw,38px);color:var(--amber);text-shadow:0 2px 18px rgba(240,207,138,.35)}
+html.paris h2{color:var(--amber);font-size:clamp(20px,2.6vw,27px)}
+html.paris .panel{border-color:rgba(246,169,191,.28);box-shadow:0 0 0 1px rgba(0,0,0,.3) inset,0 10px 40px -18px rgba(0,0,0,.8);backdrop-filter:blur(6px)}
+html.paris .big{text-shadow:0 0 26px rgba(246,169,191,.45)}
+html.paris .lab{color:var(--holo);letter-spacing:.12em}
+html.paris .hl div,html.paris .tile,html.paris .day,html.paris .fz div{background:rgba(42,24,48,.72);border-color:var(--line)}
+html.paris .btn{border-color:rgba(246,169,191,.5);background:rgba(246,169,191,.10);color:var(--holo)}
+html.paris .holo::after{background:radial-gradient(rgba(246,169,191,.45),transparent 70%)}
+html.paris .holo svg{filter:drop-shadow(0 0 10px rgba(246,169,191,.55))}
+html.paris .dot{background:var(--grow)}
+html.paris .tip{border-color:var(--holo);background:#1d1024f2}
 /* weather hologram animation */
 @media(prefers-reduced-motion:no-preference){
   .fall{animation:fall 1.4s linear infinite}.fall.d1{animation-delay:-.45s}.fall.d2{animation-delay:-.9s}
@@ -218,12 +248,12 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 </style>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="stars" aria-hidden="true"></canvas><div class="parisbg" aria-hidden="true"></div>
 <section class="band" id="hero"><div class="wrap">
   <div class="top">
     <div><h1 id="locName">Logan Hill</h1><div class="meta" id="updated"><span class="dot off"></span>Contacting sensors…</div></div>
     <div class="topR">
-      <nav class="apptabs" aria-label="Switch page"><a href="../">Here &amp; There</a><a href="./" data-loc="logan" aria-current="page">Logan Hill</a><a href="./?loc=paris" data-loc="paris">Paris</a></nav>
+      <nav class="apptabs" aria-label="Switch page"><a class="t-ht" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Here &amp; There</a><a class="t-lh" href="./" data-loc="logan" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 20l7-8 4 4 3-3 8 7z" fill="currentColor"/><path d="M17 4l3 5h-1.6l2.4 4h-7.6l2.4-4H14z" fill="currentColor"/></svg>Logan Hill</a><a class="t-pa" href="./?loc=paris" data-loc="paris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l.9 5.5h-1.8zM10.7 7.6h2.6l1.2 6h-5zM9.3 14.2h5.4l3.3 8.3h-3.2c-.6-2.4-1.6-3.8-2.8-3.8s-2.2 1.4-2.8 3.8H6z" fill="currentColor"/></svg>Paris</a></nav>
       <button class="btn" id="openSettings" type="button" aria-label="Settings"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Settings</span></button>
     </div>
   </div>
@@ -689,7 +719,7 @@ const refreshForecast=async()=>{await run('forecast',loadForecast,[renderNow,ren
 const refreshArchive=()=>run('history',loadArchive,[renderFreeze,renderHistory],'arStatus');
 const refreshAlerts=()=>run('alerts',loadAlerts,[renderAlerts]);
 
-function boot(){$('ftStation').textContent=S.station;document.title=L.name;$('locName').textContent=L.name;$('ftDesc').textContent=S.station===L.station?L.stationDesc:L.place;
+function boot(){$('ftStation').textContent=S.station;document.title=L.name;if(LID==='paris'){const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#140b1d'}$('locName').textContent=L.name;$('ftDesc').textContent=S.station===L.station?L.stationDesc:L.place;
   if(L.alerts!=='nws')$('ftAlerts').textContent='Official weather warnings are only shown for US locations.';
   document.querySelectorAll('.apptabs a[data-loc]').forEach(a=>{if(a.dataset.loc===LID)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderSky();
   refreshForecast().then(refreshArchive);refreshFast();refreshAlerts();
