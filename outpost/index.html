@@ -10,11 +10,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Here &amp; There">
 <link rel="manifest" href="../manifest.webmanifest">
-<script>if(/[?&]loc=paris\b/.test(location.search))document.documentElement.classList.add("paris")</script>
+<script>(function(m){if(m&&(m[1]==="paris"||m[1]==="walla"))document.documentElement.classList.add(m[1])})(/[?&]loc=(\w+)/.exec(location.search))</script>
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;500;600;700&family=Archivo:wght@700&family=Playfair+Display:ital,wght@1,600;1,700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;500;600;700&family=Archivo:wght@700&family=Playfair+Display:ital,wght@1,600;1,700&family=Jost:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a frontier outpost's command console — calm, exact, glanceable, a little cinematic.
    IDEA: the outpost's sensor bay: holographic panels reading the sky above the garden.
@@ -205,11 +205,12 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 .apptabs a.t-ht{background:linear-gradient(#5a4fd6,#3f34aa)}
 .apptabs a.t-lh{background:linear-gradient(#2f8a5f,#1d5d40)}
 .apptabs a.t-pa{background:linear-gradient(#c2557f,#86304f)}
+.apptabs a.t-ww{background:linear-gradient(#e0ad3e,#a8741a);color:#2a1806;border-color:rgba(255,236,190,.5)}
 .apptabs a[aria-current=page]{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(0,0,0,.25),0 8px 18px -8px rgba(0,0,0,.55);cursor:default}
 .apptabs a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
 
 .gear{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
-@media(max-width:600px){.top{flex-wrap:wrap}.topR{order:-1;width:100%;flex-wrap:nowrap;gap:8px}.apptabs{flex:1;gap:6px}.apptabs a{flex:1;padding:9px 3px;font-size:12px;gap:4px}.apptabs a svg{width:14px;height:14px}#openSettings{padding:0 11px}#openSettings .lbl{display:none}.gear{margin:0}}
+@media(max-width:600px){.top{flex-wrap:wrap}.topR{order:-1;width:100%;flex-wrap:nowrap;gap:8px}.apptabs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px}.apptabs a{padding:9px 4px;font-size:13px;gap:5px}.apptabs a svg{width:15px;height:15px}#openSettings{align-self:stretch}#openSettings{padding:0 11px}#openSettings .lbl{display:none}.gear{margin:0}}
 
 /* ---------- Paris: dusk over the rooftops, rose and champagne ---------- */
 html.paris{--bg:#140b1d;--ink:#fbeff3;--mute:#d2b4c2;--line:#4a2f45;--panel:#1d1024bf;--panel2:#2a1830cc;--holo:#f6a9bf;--amber:#f0cf8a;--grow:#7fd6a0;--readout:"Jost","Exo 2",sans-serif}
@@ -230,6 +231,25 @@ html.paris .holo::after{background:radial-gradient(rgba(246,169,191,.45),transpa
 html.paris .holo svg{filter:drop-shadow(0 0 10px rgba(246,169,191,.55))}
 html.paris .dot{background:var(--grow)}
 html.paris .tip{border-color:var(--holo);background:#1d1024f2}
+
+/* ---------- Walla Walla: golden hour over wheat hills and vineyards ---------- */
+html.walla{--bg:#1d130c;--ink:#fdf5e6;--mute:#d8c3a2;--line:#55402b;--panel:#24170dc4;--panel2:#30200fcc;--holo:#b9dc8a;--amber:#f5c75a;--grow:#9fd27a;--readout:"Barlow","Exo 2",sans-serif}
+html.walla body{font-family:"Barlow","Exo 2",system-ui,sans-serif}
+html.walla #stars{display:none}
+.wallabg{display:none}
+html.walla .wallabg{display:block;position:fixed;inset:-24px;z-index:-1;pointer-events:none;background:#1d130c url(walla-sky.svg) center bottom/cover no-repeat;filter:blur(6px) saturate(1.05)}
+html.walla .wallabg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,19,12,.55),rgba(29,19,12,.3) 40%,rgba(29,19,12,.6))}
+html.walla h1,html.walla h2{font-family:"Fraunces",Georgia,serif;font-weight:800;letter-spacing:-.01em}
+html.walla .top h1{font-size:clamp(26px,3.4vw,36px);color:var(--amber);text-shadow:0 2px 16px rgba(245,199,90,.3)}
+html.walla h2{color:var(--amber)}
+html.walla .panel{border-color:rgba(245,199,90,.28);box-shadow:0 0 0 1px rgba(0,0,0,.3) inset,0 10px 40px -18px rgba(0,0,0,.8);backdrop-filter:blur(6px)}
+html.walla .big{text-shadow:0 0 24px rgba(245,199,90,.35)}
+html.walla .lab{color:var(--holo);letter-spacing:.1em}
+html.walla .hl div,html.walla .tile,html.walla .day,html.walla .fz div{background:rgba(48,32,15,.74);border-color:var(--line)}
+html.walla .btn{border-color:rgba(245,199,90,.5);background:rgba(245,199,90,.10);color:var(--amber)}
+html.walla .holo::after{background:radial-gradient(rgba(245,199,90,.4),transparent 70%)}
+html.walla .holo svg{filter:drop-shadow(0 0 10px rgba(245,199,90,.5))}
+html.walla .tip{border-color:var(--amber);background:#24170df2}
 /* weather hologram animation */
 @media(prefers-reduced-motion:no-preference){
   .fall{animation:fall 1.4s linear infinite}.fall.d1{animation-delay:-.45s}.fall.d2{animation-delay:-.9s}
@@ -248,12 +268,12 @@ html.paris .tip{border-color:var(--holo);background:#1d1024f2}
 </style>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas><div class="parisbg" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas><div class="parisbg" aria-hidden="true"></div><div class="wallabg" aria-hidden="true"></div>
 <section class="band" id="hero"><div class="wrap">
   <div class="top">
     <div><h1 id="locName">Logan Hill</h1><div class="meta" id="updated"><span class="dot off"></span>Contacting sensors…</div></div>
     <div class="topR">
-      <nav class="apptabs" aria-label="Switch page"><a class="t-ht" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Here &amp; There</a><a class="t-lh" href="./" data-loc="logan" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 20l7-8 4 4 3-3 8 7z" fill="currentColor"/><path d="M17 4l3 5h-1.6l2.4 4h-7.6l2.4-4H14z" fill="currentColor"/></svg>Logan Hill</a><a class="t-pa" href="./?loc=paris" data-loc="paris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l.9 5.5h-1.8zM10.7 7.6h2.6l1.2 6h-5zM9.3 14.2h5.4l3.3 8.3h-3.2c-.6-2.4-1.6-3.8-2.8-3.8s-2.2 1.4-2.8 3.8H6z" fill="currentColor"/></svg>Paris</a></nav>
+      <nav class="apptabs" aria-label="Switch page"><a class="t-ht" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Here &amp; There</a><a class="t-lh" href="./" data-loc="logan" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 20l7-8 4 4 3-3 8 7z" fill="currentColor"/><path d="M17 4l3 5h-1.6l2.4 4h-7.6l2.4-4H14z" fill="currentColor"/></svg>Logan Hill</a><a class="t-pa" href="./?loc=paris" data-loc="paris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l.9 5.5h-1.8zM10.7 7.6h2.6l1.2 6h-5zM9.3 14.2h5.4l3.3 8.3h-3.2c-.6-2.4-1.6-3.8-2.8-3.8s-2.2 1.4-2.8 3.8H6z" fill="currentColor"/></svg>Paris</a><a class="t-ww" href="./?loc=walla" data-loc="walla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c2.5 0 4 1.2 4.5 3-1.8-.2-3.2.3-4.3 1.4L12 5.5c.2-1.9.6-3.5 1-3.5z" fill="currentColor"/><circle cx="9" cy="9" r="2.3" fill="currentColor"/><circle cx="14" cy="9" r="2.3" fill="currentColor"/><circle cx="11.5" cy="13" r="2.3" fill="currentColor"/><circle cx="6.5" cy="13" r="2.3" fill="currentColor"/><circle cx="16.5" cy="13" r="2.3" fill="currentColor"/><circle cx="9" cy="17" r="2.3" fill="currentColor"/><circle cx="14" cy="17" r="2.3" fill="currentColor"/><circle cx="11.5" cy="21" r="2.3" fill="currentColor"/></svg>Walla Walla</a></nav>
       <button class="btn" id="openSettings" type="button" aria-label="Settings"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Settings</span></button>
     </div>
   </div>
@@ -358,8 +378,9 @@ html.paris .tip{border-color:var(--holo);background:#1d1024f2}
 {
 const LOCS={
   logan:{name:'Logan Hill',place:'Chehalis, Washington',lat:46.646,lon:-122.839,elevM:172,station:'KWACHEHA29',stationDesc:'Davis Vantage Vue, 564 ft',tz:'America/Los_Angeles',alerts:'nws'},
-  paris:{name:'Paris',place:'Paris, France',lat:48.859,lon:2.349,elevM:58,station:'IPARIS18204',stationDesc:'Rue des Lombards, central Paris, 190 ft',tz:'Europe/Paris',alerts:null}};
-const LID=new URLSearchParams(location.search).get('loc')==='paris'?'paris':'logan',L=LOCS[LID];
+  paris:{name:'Paris',place:'Paris, France',lat:48.859,lon:2.349,elevM:58,station:'IPARIS18204',stationDesc:'Rue des Lombards, central Paris, 190 ft',tz:'Europe/Paris',alerts:null},
+  walla:{name:'Walla Walla',place:'Walla Walla, Washington',lat:46.037,lon:-118.319,elevM:284,station:'KWAWALLA17',stationDesc:'Triple Creek, Davis Vantage Pro2 Plus, 932 ft',tz:'America/Los_Angeles',alerts:'nws'}};
+const LQ=new URLSearchParams(location.search).get('loc'),LID=LOCS[LQ]?LQ:'logan',L=LOCS[LID];
 const DEF={lat:L.lat,lon:L.lon,elevM:L.elevM,station:L.station,key:'',offset:4};
 let S=Object.assign({},DEF);
 // the station key is shared by every location; station, offset and position are per location
@@ -719,7 +740,7 @@ const refreshForecast=async()=>{await run('forecast',loadForecast,[renderNow,ren
 const refreshArchive=()=>run('history',loadArchive,[renderFreeze,renderHistory],'arStatus');
 const refreshAlerts=()=>run('alerts',loadAlerts,[renderAlerts]);
 
-function boot(){$('ftStation').textContent=S.station;document.title=L.name;if(LID==='paris'){const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#140b1d'}$('locName').textContent=L.name;$('ftDesc').textContent=S.station===L.station?L.stationDesc:L.place;
+function boot(){$('ftStation').textContent=S.station;document.title=L.name;{const tc={paris:'#140b1d',walla:'#1d130c'}[LID];const m=document.querySelector('meta[name=theme-color]');if(tc&&m)m.content=tc}$('locName').textContent=L.name;$('ftDesc').textContent=S.station===L.station?L.stationDesc:L.place;
   if(L.alerts!=='nws')$('ftAlerts').textContent='Official weather warnings are only shown for US locations.';
   document.querySelectorAll('.apptabs a[data-loc]').forEach(a=>{if(a.dataset.loc===LID)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderSky();
   refreshForecast().then(refreshArchive);refreshFast();refreshAlerts();
