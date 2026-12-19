@@ -1,6 +1,6 @@
 # Here and There
 
-Live time and weather in two places at once — built to keep track of what time it is, what it's like, and when you can actually reach someone you care about.
+Live time and weather in two places at once — built to keep track of what time it is, what it's like, and when you can actually reach someone you care about. Built by Chad.
 
 **→ [chadlxvi.github.io/here-and-there](https://chadlxvi.github.io/here-and-there/)**
 
