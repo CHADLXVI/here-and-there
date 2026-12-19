@@ -10,6 +10,7 @@ numbered one by one.
 
 | Version | Build | Date | Change |
 | --- | --- | --- | --- |
+| 1.10.0 | 37 | 2026-12-19 | Seahawks tab: game tracker on a drawn field, next game, season results, playoff picture; narrower tab buttons |
 | 1.9.0 | 36 | 2026-12-19 | Version and build number shown on both pages; this changelog |
 | 1.8.0 | 35 | 2026-12-19 | Sunrise, sunset and daylight in the tonight card corner |
 | 1.7.1 | 34 | 2026-12-19 | Tonight bar runs from the low to the high, with a Now marker |

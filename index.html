@@ -136,7 +136,7 @@ body{
 
 /* ---------- header ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.brand{min-width:0;flex:1 1 260px}
+.brand{min-width:0;flex:1 1 200px}
 .brand h1{margin:0;font-family:"Young Serif",Georgia,"Times New Roman",serif;font-size:1.4rem;font-weight:400;letter-spacing:-.01em;text-wrap:balance}
 .brand p{margin:1px 0 0;color:var(--muted);font-size:.82rem}
 .top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;flex-wrap:nowrap;justify-content:flex-end}
@@ -378,8 +378,8 @@ button.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 
 /* app buttons: each place keeps its own colour on every page */
-.apptabs{display:flex;gap:8px;background:none;border:0;padding:0;box-shadow:none;flex:0 0 auto}
-.apptabs a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 15px;border-radius:12px;font-family:"Archivo","Exo 2",system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.01em;color:#fff;text-decoration:none;white-space:nowrap;line-height:1.2;border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 0 rgba(0,0,0,.28),0 8px 18px -8px rgba(0,0,0,.55);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+.apptabs{display:flex;gap:6px;background:none;border:0;padding:0;box-shadow:none;flex:0 0 auto}
+.apptabs a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;font-family:"Archivo","Exo 2",system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.01em;color:#fff;text-decoration:none;white-space:nowrap;line-height:1.2;border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 0 rgba(0,0,0,.28),0 8px 18px -8px rgba(0,0,0,.55);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
 .apptabs a svg{width:17px;height:17px;flex:none}
 .apptabs a:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .apptabs a:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
@@ -387,6 +387,7 @@ button.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .apptabs a.t-lh{background:linear-gradient(#2f8a5f,#1d5d40)}
 .apptabs a.t-pa{background:linear-gradient(#c2557f,#86304f)}
 .apptabs a.t-ww{background:linear-gradient(#e0ad3e,#a8741a);color:#2a1806;border-color:rgba(255,236,190,.5)}
+.apptabs a.t-sh{background:linear-gradient(#0b3a6b,#002244);border-color:#69be28}
 .apptabs a[aria-current=page]{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(0,0,0,.25),0 8px 18px -8px rgba(0,0,0,.55);cursor:default}
 .apptabs a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
 @media (max-width:620px){
@@ -404,7 +405,7 @@ button.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="brand">
       <h1>Here and There</h1>
     </div>
-    <nav class="apptabs" aria-label="Switch page"><a class="t-ht" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Here &amp; There</a><a class="t-lh" href="outpost/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 20l7-8 4 4 3-3 8 7z" fill="currentColor"/><path d="M17 4l3 5h-1.6l2.4 4h-7.6l2.4-4H14z" fill="currentColor"/></svg>Logan Hill</a><a class="t-pa" href="outpost/?loc=paris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l.9 5.5h-1.8zM10.7 7.6h2.6l1.2 6h-5zM9.3 14.2h5.4l3.3 8.3h-3.2c-.6-2.4-1.6-3.8-2.8-3.8s-2.2 1.4-2.8 3.8H6z" fill="currentColor"/></svg>Paris</a><a class="t-ww" href="outpost/?loc=walla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c2.5 0 4 1.2 4.5 3-1.8-.2-3.2.3-4.3 1.4L12 5.5c.2-1.9.6-3.5 1-3.5z" fill="currentColor"/><circle cx="9" cy="9" r="2.3" fill="currentColor"/><circle cx="14" cy="9" r="2.3" fill="currentColor"/><circle cx="11.5" cy="13" r="2.3" fill="currentColor"/><circle cx="6.5" cy="13" r="2.3" fill="currentColor"/><circle cx="16.5" cy="13" r="2.3" fill="currentColor"/><circle cx="9" cy="17" r="2.3" fill="currentColor"/><circle cx="14" cy="17" r="2.3" fill="currentColor"/><circle cx="11.5" cy="21" r="2.3" fill="currentColor"/></svg>Walla Walla</a></nav>
+    <nav class="apptabs" aria-label="Switch page"><a class="t-ht" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Here &amp; There</a><a class="t-lh" href="outpost/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 20l7-8 4 4 3-3 8 7z" fill="currentColor"/><path d="M17 4l3 5h-1.6l2.4 4h-7.6l2.4-4H14z" fill="currentColor"/></svg>Logan Hill</a><a class="t-pa" href="outpost/?loc=paris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l.9 5.5h-1.8zM10.7 7.6h2.6l1.2 6h-5zM9.3 14.2h5.4l3.3 8.3h-3.2c-.6-2.4-1.6-3.8-2.8-3.8s-2.2 1.4-2.8 3.8H6z" fill="currentColor"/></svg>Paris</a><a class="t-ww" href="outpost/?loc=walla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c2.5 0 4 1.2 4.5 3-1.8-.2-3.2.3-4.3 1.4L12 5.5c.2-1.9.6-3.5 1-3.5z" fill="currentColor"/><circle cx="9" cy="9" r="2.3" fill="currentColor"/><circle cx="14" cy="9" r="2.3" fill="currentColor"/><circle cx="11.5" cy="13" r="2.3" fill="currentColor"/><circle cx="6.5" cy="13" r="2.3" fill="currentColor"/><circle cx="16.5" cy="13" r="2.3" fill="currentColor"/><circle cx="9" cy="17" r="2.3" fill="currentColor"/><circle cx="14" cy="17" r="2.3" fill="currentColor"/><circle cx="11.5" cy="21" r="2.3" fill="currentColor"/></svg>Walla Walla</a><a class="t-sh" href="seahawks/"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-35 12 12)" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15l6-6M10.6 11.2l2.2 2.2M12.4 9.6l2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Seahawks</a></nav>
     <div class="top-actions" aria-live="polite">
       <span class="offset-pill">
         <span class="num" id="offsetVal">&mdash;</span>
@@ -432,7 +433,7 @@ button.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <p class="lede" id="stripLede">The top and bottom bars are each city&rsquo;s own day &mdash; bright yellow while the sun is up, dark orange after it sets. The middle bar is about calling: green means you&rsquo;re both awake, the brighter the better, and red means someone is asleep.</p>
     </div>
     <div class="tl" id="tl"></div>
-    <p class="strip-foot">Weather from Open-Meteo &middot; clocks run offline &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md" style="color:inherit">v1.9.0 &middot; build 36</a></p>
+    <p class="strip-foot">Weather from Open-Meteo &middot; clocks run offline &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md" style="color:inherit">v1.10.0 &middot; build 37</a></p>
   </section>
 </div>
 <script>

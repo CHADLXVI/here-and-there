@@ -17,6 +17,15 @@ Two more tabs at the top open a garden-weather dashboard for each location, from
 
 Each shows live station readings, a plant-level frost forecast, a 10-day outlook, sunrise and sunset, freeze dates since 1991 and snowfall history, all in that location's own local time. The Weather Underground API key is entered once in Settings and kept only in the browser, never in this repo; the station, frost offset and position are set per location.
 
+## Seahawks tab
+
+A fifth tab ([`/seahawks/`](https://chadlxvi.github.io/here-and-there/seahawks/)) tracks the Seattle Seahawks:
+
+- **During a game** — score, clock, timeouts and win chance, and a drawn field in the home team's colors with the ball spot, line of scrimmage, first-down line and the current drive, plus the last play, team stats, leaders and scoring plays.
+- **Between games** — a countdown to the next kickoff, every result so far, and the playoff picture: ESPN's playoff odds, the conference race, and plain win-loss scenarios (which ignore tiebreakers).
+
+Data comes from ESPN's public JSON feeds, which are unofficial and may change. The page loads fresh data when it is opened and when Refresh is tapped; it does not poll in the background. It is written in ES5 with no CSS grid so the same file also runs on an iOS 9 iPad.
+
 ## What it shows
 
 - **Two live clocks**, in 12-hour and 24-hour at the same time
@@ -91,6 +100,6 @@ The version shows at the bottom of both pages as `vMAJOR.MINOR.PATCH · build N`
 - **PATCH** goes up for a fix or small adjustment.
 - **Build** is the total number of commits on `main`, counting the new one (`git rev-list --count HEAD`). It never resets, so it is the running count of edits.
 
-On every change, update the version in `index.html`, `outpost/index.html` and `CHANGELOG.md`, and bump `CACHE` in `sw.js`, all in the same commit.
+On every change, update the version in `index.html`, `outpost/index.html`, `seahawks/index.html` and `CHANGELOG.md`, and bump `CACHE` in `sw.js`, all in the same commit.
 
 To run it without GitHub at all, download `index.html` and open it — it works from a local file just as well.

@@ -11,12 +11,13 @@
 
 // Bump on every deploy, together with the version and build number in both
 // pages and CHANGELOG.md.
-var CACHE = "here-and-there-v26";
+var CACHE = "here-and-there-v27";
 
 var SHELL = [
   "./",
   "./index.html",
   "./outpost/",
+  "./seahawks/",
   "./outpost/paris-sky.svg",
   "./outpost/walla-sky.svg",
   "./manifest.webmanifest",
@@ -63,6 +64,8 @@ self.addEventListener("fetch", function (e) {
   if (url.hostname.indexOf("open-meteo.com") !== -1) return;
   if (url.hostname.indexOf("weather.com") !== -1) return;
   if (url.hostname.indexOf("weather.gov") !== -1) return;
+  // Game scores and standings: live or not at all.
+  if (url.hostname.indexOf("espn.com") !== -1) return;
 
   // The page itself: network first, so a new deploy is picked up straight
   // away when online, and the cached copy answers when offline.
@@ -70,7 +73,8 @@ self.addEventListener("fetch", function (e) {
     // Each page (Here and There, Outpost) is cached under its own address,
     // so offline you get back the page you asked for.
     var onOutpost = url.pathname.indexOf("/outpost") !== -1;
-    var key = onOutpost ? "./outpost/" : "./index.html";
+    var onSeahawks = url.pathname.indexOf("/seahawks") !== -1;
+    var key = onOutpost ? "./outpost/" : onSeahawks ? "./seahawks/" : "./index.html";
     e.respondWith(
       // no-store: skip the browser's own 10-minute copy so a new deploy shows on the next open
       fetch(req, { cache: "no-store" })
@@ -83,7 +87,7 @@ self.addEventListener("fetch", function (e) {
         })
         .catch(function () {
           return caches.match(key).then(function (hit) {
-            return hit || caches.match(onOutpost ? "./outpost/index.html" : "./");
+            return hit || caches.match(onOutpost ? "./outpost/index.html" : onSeahawks ? "./seahawks/index.html" : "./");
           });
         })
     );
