@@ -33,6 +33,11 @@ h2{font-size:clamp(18px,2.4vw,24px);line-height:1.15;margin:0 0 4px;color:var(--
 .sub{color:var(--mute);margin:0 0 16px;font-size:14px}
 .band{padding:clamp(18px,3.5vw,40px) max(4vw,16px);padding-left:max(4vw,16px,var(--safe-l));padding-right:max(4vw,16px,var(--safe-r))}
 .wrap{max-width:1240px;margin:0 auto}
+#tonightPanel{position:relative}
+.sunbox{position:absolute;top:clamp(10px,1.6vw,18px);right:clamp(14px,2vw,22px);display:flex;gap:16px;align-items:center;font:600 14px var(--readout);color:var(--ink);white-space:nowrap}
+.sunbox span{display:flex;align-items:center;gap:5px}
+.sunbox svg{width:26px!important;height:26px!important;margin:0!important;display:block}
+@media(max-width:620px){.sunbox{display:none}}
 .panel{background:var(--panel);border:1px solid #4fd8ff33;border-radius:14px;padding:clamp(14px,2vw,22px);box-shadow:0 0 0 1px #00000060 inset,0 0 24px #4fd8ff12;backdrop-filter:blur(2px)}
 .fig{position:relative;min-height:290px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -306,6 +311,7 @@ html.walla .tip{border-color:var(--amber);background:#24170df2}
     </div>
     <div class="panel" id="tonightPanel">
       <div class="lab" id="tnLab">Tonight's forecast</div>
+      <div class="sunbox" id="sunBox"></div>
       <div class="tonight">
         <div class="holo" id="tnIcon"></div>
         <div>
@@ -622,19 +628,21 @@ function renderNightBar(n){const D=FC.daily,now=NOW(),H=FC.hourly;
   const live=parseFloat(($('nowTemp')||{}).textContent),tNow=isNaN(live)?tempAt(now):live;
   const lo=Math.min(n.air,tNow??99),top=Math.max(hi,tNow??-99),span=(top-lo)||1,x=t=>Math.max(0,Math.min(100,(t-lo)/span*100));
   const stops=[];for(let k=0;k<=16;k++)stops.push(rampColor(lo+span*k/16)+' '+(k/16*100).toFixed(1)+'%');
-  const beds=Math.round(n.plant)<Math.round(n.air)?` · beds ${r0(n.plant)}°`:'';
-  const p=x(tNow),side=p<14?' l':p>86?' r':'';
-  $('nightbar').innerHTML=`<div class="nb"><div class="nb-end lo">Tonight's low<b style="color:${rampColor(n.air)}">${r0(n.air)}°</b>${esc(hFmt(n.at))}${beds}</div>
+    const p=x(tNow),side=p<14?' l':p>86?' r':'';
+  $('nightbar').innerHTML=`<div class="nb"><div class="nb-end lo">Tonight's low<b style="color:${rampColor(n.air)}">${r0(n.air)}°</b>${esc(hFmt(n.at))}</div>
     <div class="nb-track"><div class="nb-bar" style="background:linear-gradient(90deg,${stops.join(',')})"></div>
     ${tNow!=null?`<div class="nb-m" style="left:${p}%"></div><div class="nb-l up${side}" style="left:${p}%"><i>Now</i> ${r0(tNow)}°</div>`:''}</div>
     <div class="nb-end hi">${afterSet?"Tomorrow's high":"Today's high"}<b style="color:${rampColor(hi)}">${r0(hi)}°</b>${hiAt?esc((afterSet?wkFmt(hiDay)+' ':'')+hFmt(hiAt)):'forecast'}</div></div>`}
-function renderTonight(){if(!FC)return;const now=NOW(),n=tonightOf(nights(FC.hourly));if(!n)return;
+function renderSunBox(){const el=$('sunBox');if(!el)return;const st=sunTimes(NOW(),S.lat,S.lon);if(!st.rise||!st.set||isNaN(st.rise)){el.innerHTML='';return}
+  const m=Math.round((st.set-st.rise)/6e4),dl=`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`;
+  el.innerHTML=`<span title="Sunrise">${icon('sunrise',false)}${esc(tFmt(st.rise))}</span><span title="Sunset">${icon('sunset',false)}${esc(tFmt(st.set))}</span><span title="Hours of daylight today">${icon('clear',false)}${dl}</span>`}
+function renderTonight(){if(!FC)return;renderSunBox();const now=NOW(),n=tonightOf(nights(FC.hourly));if(!n)return;
   const[lab,cls]=LV[n.level],v=$('tnVerdict');v.textContent=lab;v.className='verdict '+cls;
   $('tnLab').textContent=(n.start<=now?'Rest of tonight':'Tonight')+' · '+wkFmt(n.start)+' night';
   const frosty=n.level!=='ok'&&SEV[n.wx.k]<=3.5;
   $('tnIcon').innerHTML=icon(frosty?(n.level==='hard'?'hardfreeze':'frost'):n.wx.k,true);
   $('tnWx').textContent=frosty?`${n.wx.l} skies, ${n.level==='hard'?'hard freeze':'frost'} at ground level`:n.wx.l;
-  $('tnLine').innerHTML=`Low <b style="color:${rampColor(n.air)}">${r0(n.air)}°</b> at the station around ${esc(hFmt(n.at))} · beds about <b style="color:${rampColor(n.plant)}">${r0(n.plant)}°</b>`;
+  $('tnLine').innerHTML=`Low <b style="color:${rampColor(n.air)}">${r0(n.air)}°</b> at the station around ${esc(hFmt(n.at))}`;
   const ch=[];if(n.snow>=0.05)ch.push(['Snow '+r1(n.snow)+' in','']);if(n.rain>=0.05)ch.push(['Rain '+r1(n.rain)+' in','']);
   if(n.below)ch.push([n.below+' h at or below 32°','r']);if(n.gust>=30)ch.push(['Gusts '+r0(n.gust)+' mph','a']);
   $('tnChips').innerHTML=ch.map(([t,c])=>`<span class="chip ${c}">${esc(t)}</span>`).join('');
