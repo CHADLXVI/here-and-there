@@ -11,7 +11,7 @@
 
 // Bump on every deploy, together with the version and build number in both
 // pages and CHANGELOG.md.
-var CACHE = "here-and-there-v27";
+var CACHE = "here-and-there-v28";
 
 var SHELL = [
   "./",
