@@ -268,14 +268,15 @@ footer a{color:inherit}
   <div class="card" style="margin-top:8px"><div id="games"><span class="mut">Loading&hellip;</span></div></div>
 
   <footer>
-    <p>Scores, plays, standings and playoff odds come from ESPN's public feeds, which are unofficial and can run 15&ndash;45 seconds behind TV. This page loads fresh data when you open the tab or tap Refresh; it does not update by itself. Playoff odds are ESPN's Football Power Index simulation. The scenario lines are simple win-loss math and ignore tiebreakers. Team names and colors are shown for personal use; this page is not affiliated with the NFL or any team.</p>
-    <p>Here and There &middot; Built by Chad &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md">v1.12.0 &middot; build 41</a></p>
+    <p>Scores, plays, standings and playoff odds come from ESPN's public feeds, which are unofficial and can run 15&ndash;45 seconds behind TV. During a game this page updates itself every 5 seconds while it is open; Refresh forces an update. Playoff odds are ESPN's Football Power Index simulation. The scenario lines are simple win-loss math and ignore tiebreakers. Team names and colors are shown for personal use; this page is not affiliated with the NFL or any team.</p>
+    <p>Here and There &middot; Built by Chad &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md">v1.13.0 &middot; build 42</a></p>
   </footer>
 </div>
 <script>
 (function(){
 "use strict";
 var PROXY = false;
+var AUTO = true;   // true: keep polling by itself; false (wall iPad): load only on open and on Refresh
 var TEAM = "26";
 var BASE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/";
 var STAND = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=3";
@@ -393,7 +394,9 @@ function drawBug(){
   if (live) {
     txt("st", "LIVE");
     var half = /half/i.test(ty.description || "") || /half/i.test(ty.shortDetail || "");
-    txt("ck", half ? "HALFTIME" : (st.period > 4 ? "OT" : ord(st.period || 1).toUpperCase()) + " · " + (st.displayClock || ""));
+    S.per = half ? "" : (st.period > 4 ? "OT" : ord(st.period || 1).toUpperCase());
+    txt("ck", half ? "HALFTIME" : S.per + " · " + (st.displayClock || ""));
+    noteClock(half ? null : st, sit);
   } else if (state === "post") {
     txt("st", "FINAL"); txt("ck", ty.shortDetail && /OT/.test(ty.shortDetail) ? "FINAL/OT" : fmtDate(when));
   } else {
@@ -508,6 +511,23 @@ function drawFill(){
     }
     el.innerHTML = h;
   }
+}
+/* Game clock between updates. ESPN only moves its clock when a play is logged, so
+   while the clock should be running we count down locally and re-sync on every
+   update. It is an estimate: it stops on plays that stop the clock and never runs
+   more than 45 seconds past the last update. */
+var STOPS = /incomplete|timeout|penalty|touchdown|field goal|extra point|two-point|kickoff|punt|out of bounds|\bob\b|end of|end (quarter|half|game)|two-minute|safety|intercept|fumble|spike|challenge|review/i;
+function noteClock(st, sit){
+  if (!st || typeof st.clock !== "number") { S.clk = null; return; }
+  var lp = (sit && sit.lastPlay) || {}, key = st.period + ":" + st.clock + ":" + (lp.id || "");
+  if (S.clk && S.clk.key === key) return;
+  var stopped = STOPS.test(((lp.type && lp.type.text) || "") + " " + (lp.text || "")) || st.clock <= 0;
+  S.clk = { key: key, secs: st.clock, at: new Date().getTime(), run: !stopped };
+}
+function tickClock(){
+  if (!AUTO || S.mode !== "in" || !S.clk || !S.clk.run) return;
+  var gone = Math.min(45, Math.floor((new Date().getTime() - S.clk.at) / 1000)), r = Math.max(0, Math.round(S.clk.secs) - gone);
+  txt("ck", S.per + " · " + Math.floor(r / 60) + ":" + (r % 60 < 10 ? "0" : "") + (r % 60));
 }
 function tickCountdown(){
   if (S.mode !== "pre" || !S.ev) return;
@@ -740,7 +760,7 @@ function stamp(ok){
   if (!ok && new Date().getTime() - S.lastOk > 60000) { e.style.display = "block"; e.textContent = PROXY ? "Can't reach the game feed through the home server. Check that the Mac is awake and the wall panel server is running." : "Can't reach the game feed right now. Showing the last data received."; }
   else if (ok) e.style.display = "none";
 }
-function drawAll(){ try { drawBug(); drawFill(); drawField(); drawGame(); drawNext(); drawSeason(); } catch (e) { if (window.__log) window.__log("seahawks draw " + e.message); } }
+function drawAll(){ try { drawBug(); tickClock(); drawFill(); drawField(); drawGame(); drawNext(); drawSeason(); } catch (e) { if (window.__log) window.__log("seahawks draw " + e.message); } }
 function loadLive(bust, withSum, cb){
   if (!S.ev) { if (cb) cb(); return; }
   var id = S.ev.id, pend = withSum ? 2 : 1;
@@ -749,7 +769,7 @@ function loadLive(bust, withSum, cb){
     if (d && d.competitions) {
       S.sb = d;
       var st = d.status && d.status.type ? d.status.type.state : "";
-      if (st === "post" || st === "in") S.mode = st;
+      if ((st === "post" || st === "in") && st !== S.mode) { S.mode = st; schedule(); if (st === "post") { loadPlayoffs(true); loadSchedule(true, function(ok){ if (ok) { drawSeason(); drawNext(); } }); } }
       stamp(true);
     } else stamp(false);
     fin();
@@ -762,10 +782,21 @@ function loadPlayoffs(bust){
   get(FPI, bust, function(d){ if (d && d.teams) S.fpi = d; fin(); });
 }
 function schedule(){
-  // No background polling: data loads when the tab is opened and when Refresh is tapped.
-  // The only timer is the local kickoff countdown, which needs no network.
-  if (timers.tick) clearInterval(timers.tick);
-  timers.tick = setInterval(tickCountdown, 1000);
+  var k; for (k in timers) if (timers.hasOwnProperty(k)) clearInterval(timers[k]);
+  timers = {};
+  timers.tick = setInterval(function(){ tickCountdown(); tickClock(); }, 1000);   // local countdown and game clock, no network
+  if (!AUTO) return;
+  if (S.mode === "in") {
+    // ESPN caches each answer for about 4 seconds, so 5 seconds is as fast as is useful
+    timers.sb = setInterval(function(){ if (!document.hidden) loadLive(false, false); }, 5000);
+    timers.sum = setInterval(function(){ if (!document.hidden) loadLive(false, true); }, 10000);
+  } else {
+    timers.sb = setInterval(function(){ if (!document.hidden) loadLive(false, false); }, 60000);
+    timers.kick = setInterval(function(){
+      if (S.mode === "pre" && S.ev && parseISO(S.ev.date) && parseISO(S.ev.date).getTime() <= new Date().getTime()) { S.mode = "in"; schedule(); loadLive(true, true); }
+    }, 5000);
+  }
+  timers.sched = setInterval(function(){ if (!document.hidden) { loadPlayoffs(false); if (S.mode !== "in") boot(false); } }, 15 * 60000);
 }
 function boot(bust, cb){
   loadSchedule(bust, function(ok){
