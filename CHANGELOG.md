@@ -10,6 +10,7 @@ numbered one by one.
 
 | Version | Build | Date | Change |
 | --- | --- | --- | --- |
+| 1.14.1 | 45 | 2026-12-19 | Seahawks tab: season table no longer runs off the side of phone screens |
 | 1.14.0 | 44 | 2026-12-19 | Seahawks scorebug: full-width Has Ball strip showing the down and distance |
 | 1.13.1 | 43 | 2026-12-19 | Seahawks scorebug: record and timeout bars spread apart |
 | 1.13.0 | 42 | 2026-12-19 | Seahawks tab updates itself every 5 seconds during a game and the game clock counts down between updates (the wall iPad copy stays manual) |
