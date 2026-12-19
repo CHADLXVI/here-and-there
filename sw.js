@@ -9,7 +9,9 @@
  * state, which is the truth.
  */
 
-var CACHE = "here-and-there-v25";
+// Bump on every deploy, together with the version and build number in both
+// pages and CHANGELOG.md.
+var CACHE = "here-and-there-v26";
 
 var SHELL = [
   "./",

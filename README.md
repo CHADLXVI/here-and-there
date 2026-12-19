@@ -82,4 +82,15 @@ Replace `index.html` and commit. GitHub Pages redeploys in about a minute at the
 
 **Bump `CACHE` in `sw.js` in the same commit** (`here-and-there-v14` → `v15`). The service worker serves the cached copy first, so without a new cache name anyone who has already opened the page keeps getting the old one.
 
+## Version numbers
+
+The version shows at the bottom of both pages as `vMAJOR.MINOR.PATCH · build N`, and the full history is in [CHANGELOG.md](CHANGELOG.md).
+
+- **MAJOR** goes up for a rebuild or a change that drops something people rely on; MINOR and PATCH reset to 0.
+- **MINOR** goes up for a new feature (a new tab, card or display); PATCH resets to 0.
+- **PATCH** goes up for a fix or small adjustment.
+- **Build** is the total number of commits on `main`, counting the new one (`git rev-list --count HEAD`). It never resets, so it is the running count of edits.
+
+On every change, update the version in `index.html`, `outpost/index.html` and `CHANGELOG.md`, and bump `CACHE` in `sw.js`, all in the same commit.
+
 To run it without GitHub at all, download `index.html` and open it — it works from a local file just as well.

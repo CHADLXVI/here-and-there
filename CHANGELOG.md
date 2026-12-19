@@ -1,0 +1,27 @@
+# Changelog
+
+Here and There uses semantic versioning, `MAJOR.MINOR.PATCH`, plus a build number.
+A new feature raises MINOR, a fix raises PATCH, and the build number is the total
+count of commits on `main`, so it never resets. Rules are in the README.
+
+Versions before 1.9.0 were assigned afterwards from the commit history. The
+September uploads carry no descriptions, so they are grouped rather than
+numbered one by one.
+
+| Version | Build | Date | Change |
+| --- | --- | --- | --- |
+| 1.9.0 | 36 | 2026-12-19 | Version and build number shown on both pages; this changelog |
+| 1.8.0 | 35 | 2026-12-19 | Sunrise, sunset and daylight in the tonight card corner |
+| 1.7.1 | 34 | 2026-12-19 | Tonight bar runs from the low to the high, with a Now marker |
+| 1.7.0 | 33 | 2026-12-19 | Tonight bar becomes a timeline from now to sunrise |
+| 1.6.1 | 32 | 2026-12-19 | Forecast badges only on holidays |
+| 1.6.0 | 31 | 2026-12-19 | Holiday badges on the 10-day forecast |
+| 1.5.0 | 30 | 2026-12-13 | Walla Walla tab |
+| 1.4.0 | 29 | 2026-12-09 | Button-style page tabs; dusk theme for Paris |
+| 1.3.1 | 28 | 2026-12-09 | Always load the newest page when online |
+| 1.3.0 | 27 | 2026-12-09 | Outpost renamed Logan Hill; Paris tab |
+| 1.2.1 | 26 | 2026-12-09 | Logan Hill temperatures colored on the night bar's scale |
+| 1.2.0 | 25 | 2026-12-09 | Logan Hill Outpost tab inside Here and There |
+| 1.1.0 | 23–24 | 2026-09-20 | Offline version; README update |
+| 1.0.x | 2–22 | 2026-09-07 to 2026-09-12 | 21 undescribed uploads and file renames |
+| 1.0.0 | 1 | 2026-09-07 | First Here and There page |
