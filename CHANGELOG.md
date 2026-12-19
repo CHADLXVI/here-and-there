@@ -10,6 +10,7 @@ numbered one by one.
 
 | Version | Build | Date | Change |
 | --- | --- | --- | --- |
+| 1.12.0 | 41 | 2026-12-19 | Seahawks scorebug: quarter scores and last three drives per team, boxed scores, outline around the team with the ball, record beside the timeouts |
 | 1.11.2 | 40 | 2026-12-19 | Football icon on the Has Ball tag |
 | 1.11.1 | 39 | 2026-12-19 | "Built by Chad" credit at the bottom of every page |
 | 1.11.0 | 38 | 2026-12-19 | Seahawks tab: Listen live link to Seattle Sports 710 AM |

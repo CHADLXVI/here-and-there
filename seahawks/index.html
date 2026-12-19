@@ -48,15 +48,31 @@ body{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-size:14px;line
 
 /* scorebug */
 .bug{border:1px solid #26354F;border-radius:10px;overflow:hidden;min-height:92px}
-.bt{-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:8px 18px}
+.bt{-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:8px 10px}
 .bt .nm{font-weight:800;font-size:34px;line-height:1;letter-spacing:2px;color:#fff;text-transform:uppercase}
 .bt .sub{font-size:12px;color:#C5D1DF;margin-top:6px;white-space:nowrap}
-.bt .sc{font-weight:800;font-size:72px;line-height:1;color:#fff;padding:0 6px}
+.bt .sc{font-weight:800;font-size:64px;line-height:1;color:#fff;min-width:88px;padding:5px 10px 7px;text-align:center;background:rgba(0,0,0,.32);border:3px solid #fff;border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.bt .sc:empty{display:none}
 .bt.r .inf{text-align:right}
-.to i{display:inline-block;width:14px;height:5px;border-radius:2px;margin-left:4px;background:rgba(255,255,255,.25);vertical-align:2px}
+.bt .inf,.bt .sc{-webkit-flex:none;flex:none}
+.bt .inf{border:3px solid transparent;border-radius:12px;padding:6px 10px 7px}
+.bt .inf.hb{border-color:#69BE28;background:rgba(0,0,0,.25)}
+.bt .rc{font-size:14px;font-weight:600;color:#C5D1DF;margin-right:8px}
+.bt.r .rc{margin:0 0 0 4px}
+.bt .to{vertical-align:2px}
+.fill{-webkit-flex:1;flex:1;min-width:0;overflow:hidden;padding:0 8px;text-align:center;white-space:nowrap;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;color:#fff}
+.fill .cl{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#9FB0C3}
+.fill table{width:auto;margin:3px auto 0}
+.fill th{font-size:10px;font-weight:600;color:#9FB0C3;padding:0 7px 1px}
+.fill td{font-family:"Barlow Condensed","Barlow","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:24px;line-height:1;padding:0 7px;text-align:center}
+.fill .sep{width:150px;max-width:100%;margin:6px auto;border-top:2px dotted rgba(255,255,255,.4)}
+.fill .dc{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;padding:3px 5px;border-radius:4px;margin:0 2px 4px}
+.bt.r .to i{margin:0 0 0 4px}
+.to i{display:inline-block;width:14px;height:5px;border-radius:2px;margin-right:4px;background:rgba(255,255,255,.25);vertical-align:middle}
 .to i.on{background:#fff}
-.poss{display:none;background:#69BE28;color:#06210A;font-weight:700;padding:2px 7px;border-radius:4px;margin-right:6px}
-.poss.on{display:inline-block}
+.pb{margin-top:5px;font-size:12px;line-height:1.2}
+.poss{display:inline-block;visibility:hidden;background:#69BE28;color:#06210A;font-weight:700;padding:2px 7px;border-radius:4px}
+.poss.on{visibility:visible}
 .poss svg{width:18px;height:11px;vertical-align:-1px;margin-right:5px}
 .bc{width:230px;background:#0F1826;text-align:center;padding:8px 6px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
 .bc .st{font-weight:700;font-size:13px;letter-spacing:2px;color:#9FB0C3}
@@ -148,18 +164,28 @@ footer{margin-top:18px;font-size:12px;color:#9FB0C3}
 footer a{color:inherit}
 #err{display:none;margin-top:10px;padding:8px 12px;border-radius:8px;background:#3A1512;color:#FFB4AC;font-size:13px}
 
+@media (max-width:1100px){
+  .bt{padding:8px 6px}
+  .bt .nm{font-size:28px;letter-spacing:1px}
+  .bt .sub{margin-top:4px}
+  .bt .sc{font-size:54px;min-width:74px;padding:5px 8px 7px}
+  .fill{padding:0 5px}.fill th,.fill td{padding-left:5px;padding-right:5px}
+  .fill .dc{margin:0 1px 4px;padding:3px 4px}
+}
 @media (max-width:900px){
   .top{-webkit-flex-wrap:wrap;flex-wrap:wrap}
   .tabs{-webkit-order:3;order:3;width:100%;white-space:normal;margin-top:8px}
   .tabs a{margin:0 6px 6px 0}
-  .bt .nm{font-size:24px;letter-spacing:1px}.bt .sc{font-size:52px}
+  .bt .nm{font-size:24px;letter-spacing:1px}.bt .sc{font-size:48px;min-width:70px}
+  .fill{display:none}
   .bc{width:170px}.bc .ck{font-size:24px}
 }
 @media (max-width:640px){
   .wrap{padding:8px 10px 16px}
   .bug{-webkit-flex-wrap:wrap;flex-wrap:wrap}
   .bc{-webkit-order:-1;order:-1;width:100%}
-  .bt{padding:8px 12px}.bt .nm{font-size:20px}.bt .sc{font-size:44px}.bt .sub{white-space:normal}
+  .bt .inf{padding:4px 6px 5px;border-width:2px}
+  .bt{padding:8px 12px}.bt .nm{font-size:20px}.bt .sc{font-size:40px;min-width:60px;border-width:2px}.bt .sub{white-space:normal}
   .stands{padding:6px}
   .field{padding-top:46%}
   .ez span{font-size:16px;letter-spacing:3px}.yn{font-size:14px;letter-spacing:2px}
@@ -181,13 +207,15 @@ footer a{color:inherit}
 
   <div class="row bug cond" id="bug">
     <div class="bt" id="bl" style="background:#002244">
-      <div class="inf"><div class="nm" id="ln">Seahawks</div><div class="sub"><span class="poss" id="lp"><svg viewBox="0 0 20 12" aria-hidden="true"><ellipse cx="10" cy="6" rx="9" ry="5" fill="#7A3F1A" stroke="#06210A" stroke-width="1"/><path d="M6.5 6h7M8 4.6v2.8M10 4.6v2.8M12 4.6v2.8" stroke="#fff" stroke-width="1" fill="none"/></svg>HAS BALL</span><span id="lr"></span><span class="to" id="lt"></span></div></div>
+      <div class="inf"><div class="nm"><span id="ln">Seahawks</span></div><div class="sub"><span class="rc" id="lr"></span><span class="to" id="lt"></span></div><div class="pb"><span class="poss" id="lp"><svg viewBox="0 0 20 12" aria-hidden="true"><ellipse cx="10" cy="6" rx="9" ry="5" fill="#7A3F1A" stroke="#06210A" stroke-width="1"/><path d="M6.5 6h7M8 4.6v2.8M10 4.6v2.8M12 4.6v2.8" stroke="#fff" stroke-width="1" fill="none"/></svg>HAS BALL</span></div></div>
+      <div class="fill" id="lf"></div>
       <div class="sc" id="ls"></div>
     </div>
     <div class="bc"><div class="st" id="st">LOADING</div><div class="ck" id="ck">&nbsp;</div><div class="vn" id="vn">&nbsp;</div><div><a class="listen" href="https://tuner.bonneville.com/live/KIRO-AM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Listen live &middot; 710 AM</a></div></div>
     <div class="bt r" id="br" style="background:#1B2638">
       <div class="sc" id="rs"></div>
-      <div class="inf"><div class="nm" id="rn">&nbsp;</div><div class="sub"><span id="rr"></span><span class="to" id="rt"></span><span class="poss" id="rp" style="margin:0 0 0 6px"><svg viewBox="0 0 20 12" aria-hidden="true"><ellipse cx="10" cy="6" rx="9" ry="5" fill="#7A3F1A" stroke="#06210A" stroke-width="1"/><path d="M6.5 6h7M8 4.6v2.8M10 4.6v2.8M12 4.6v2.8" stroke="#fff" stroke-width="1" fill="none"/></svg>HAS BALL</span></div></div>
+      <div class="fill" id="rf"></div>
+      <div class="inf"><div class="nm"><span id="rn">&nbsp;</span></div><div class="sub"><span class="to" id="rt"></span><span class="rc" id="rr"></span></div><div class="pb"><span class="poss" id="rp"><svg viewBox="0 0 20 12" aria-hidden="true"><ellipse cx="10" cy="6" rx="9" ry="5" fill="#7A3F1A" stroke="#06210A" stroke-width="1"/><path d="M6.5 6h7M8 4.6v2.8M10 4.6v2.8M12 4.6v2.8" stroke="#fff" stroke-width="1" fill="none"/></svg>HAS BALL</span></div></div>
     </div>
   </div>
   <div class="row wp cond" id="wp"><div class="a" id="wpa"></div><div class="b" id="wpb"></div></div>
@@ -241,7 +269,7 @@ footer a{color:inherit}
 
   <footer>
     <p>Scores, plays, standings and playoff odds come from ESPN's public feeds, which are unofficial and can run 15&ndash;45 seconds behind TV. This page loads fresh data when you open the tab or tap Refresh; it does not update by itself. Playoff odds are ESPN's Football Power Index simulation. The scenario lines are simple win-loss math and ignore tiebreakers. Team names and colors are shown for personal use; this page is not affiliated with the NFL or any team.</p>
-    <p>Here and There &middot; Built by Chad &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md">v1.11.2 &middot; build 40</a></p>
+    <p>Here and There &middot; Built by Chad &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md">v1.12.0 &middot; build 41</a></p>
   </footer>
 </div>
 <script>
@@ -347,7 +375,7 @@ function geo(){
 }
 function fx(g, yardLine){ var f = g.seaHome ? yardLine : 100 - yardLine; return Math.max(0, Math.min(100, f)); }
 function px(f){ return ((10 + f) / 120 * 100) + "%"; }
-function timeouts(id, n){ var h = "", i; if (n == null) { $(id).innerHTML = ""; return; } for (i = 0; i < 3; i++) h += '<i class="' + (i < n ? "on" : "") + '"></i>'; $(id).innerHTML = ' &nbsp;<span class="hs">Timeouts</span>' + h; }
+function timeouts(id, n){ var h = "", i; if (n == null) { $(id).innerHTML = ""; return; } for (i = 0; i < 3; i++) h += '<i class="' + (i < n ? "on" : "") + '"></i>'; $(id).innerHTML = h; }
 
 function drawBug(){
   var g = geo(); if (!g) return;
@@ -374,8 +402,9 @@ function drawBug(){
   var w = (S.sb && S.sb.weather) || null, venue = comp.venue ? comp.venue.fullName : "";
   txt("vn", (state === "pre" ? fmtTime(when) + " · " : "") + venue + (w && w.temperature != null && state === "in" ? " · " + w.temperature + "°F" : ""));
   var pos = live ? String(sit.possession || "") : "";
-  $("lp").className = "poss" + (pos && pos === String(g.sea.id) ? " on" : "");
-  $("rp").className = "poss" + (pos && pos === String(g.opp.id) ? " on" : "");
+  var lb = pos && pos === String(g.sea.id), rb = pos && pos === String(g.opp.id);
+  $("lp").className = "poss" + (lb ? " on" : ""); $("ln").parentNode.parentNode.className = "inf" + (lb ? " hb" : "");
+  $("rp").className = "poss" + (rb ? " on" : ""); $("rn").parentNode.parentNode.className = "inf" + (rb ? " hb" : "");
   timeouts("lt", live ? (g.seaHome ? sit.homeTimeouts : sit.awayTimeouts) : null);
   timeouts("rt", live ? (g.seaHome ? sit.awayTimeouts : sit.homeTimeouts) : null);
 
@@ -451,6 +480,33 @@ function drawField(){
       void fl.offsetWidth; fl.className = "on";
     }
     S.lastPlayId = lp.id;
+  }
+}
+function driveChip(d){
+  var r = String(d.shortDisplayResult || d.result || "").toUpperCase(), bg = "#5C6B82", fg = "#fff";
+  if (r === "TD") { bg = "#FFD60A"; fg = "#10200A"; }
+  else if (r === "FG") { bg = "#69BE28"; fg = "#10200A"; }
+  else if (/INT|FUMBLE|DOWNS|MISSED|BLOCKED|SAFETY/.test(r)) bg = "#E0605A";
+  if (/END OF HALF/.test(r)) r = "HALF"; else if (/END OF/.test(r)) r = "END";
+  else if (/MISSED/.test(r)) r = "MISS FG"; else if (/BLOCKED/.test(r)) r = "BLOCKED";
+  return '<span class="dc" style="background:' + bg + ';color:' + fg + '">' + esc(r) + '</span>';
+}
+function drawFill(){
+  var g = geo(), ids = [["lf", g && g.sea], ["rf", g && g.opp]], n, i;
+  for (n = 0; n < 2; n++) {
+    var el = $(ids[n][0]), c = ids[n][1];
+    if (!g || !c || S.mode === "pre") { el.innerHTML = ""; continue; }
+    var ls = c.linescores || [], np = Math.max(4, ls.length), h = '<div class="cl">BY QUARTER</div><table><tr>', v = "";
+    for (i = 0; i < np; i++) { h += '<th>' + (i < 4 ? "Q" + (i + 1) : "OT") + '</th>'; v += '<td>' + (ls[i] ? esc(ls[i].displayValue) : "–") + '</td>'; }
+    h += '</tr><tr>' + v + '</tr></table>';
+    var prev = (S.sum && S.sum.drives && S.sum.drives.previous) || [], mine = [];
+    for (i = 0; i < prev.length; i++) if (prev[i].team && String(prev[i].team.id) === String(c.id) && (prev[i].shortDisplayResult || prev[i].result)) mine.push(prev[i]);
+    if (mine.length) {
+      mine = mine.slice(-3); h += '<div class="sep"></div><div>';
+      for (i = 0; i < mine.length; i++) h += driveChip(mine[i]);
+      h += '</div><div class="cl">LAST ' + (mine.length > 1 ? mine.length + " DRIVES" : "DRIVE") + '</div>';
+    }
+    el.innerHTML = h;
   }
 }
 function tickCountdown(){
@@ -684,7 +740,7 @@ function stamp(ok){
   if (!ok && new Date().getTime() - S.lastOk > 60000) { e.style.display = "block"; e.textContent = PROXY ? "Can't reach the game feed through the home server. Check that the Mac is awake and the wall panel server is running." : "Can't reach the game feed right now. Showing the last data received."; }
   else if (ok) e.style.display = "none";
 }
-function drawAll(){ try { drawBug(); drawField(); drawGame(); drawNext(); drawSeason(); } catch (e) { if (window.__log) window.__log("seahawks draw " + e.message); } }
+function drawAll(){ try { drawBug(); drawFill(); drawField(); drawGame(); drawNext(); drawSeason(); } catch (e) { if (window.__log) window.__log("seahawks draw " + e.message); } }
 function loadLive(bust, withSum, cb){
   if (!S.ev) { if (cb) cb(); return; }
   var id = S.ev.id, pend = withSum ? 2 : 1;
