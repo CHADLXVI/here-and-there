@@ -148,6 +148,7 @@ footer{font-size:12px;color:var(--mute);padding-bottom:calc(24px + var(--safe-b)
 .nb-l{position:absolute;font-size:11.5px;color:var(--ink);white-space:nowrap;transform:translateX(-50%)}
 .nb-l.up{top:0}.nb-l.dn{top:48px}.nb-l.l{transform:none}.nb-l.r{transform:translateX(-100%)}
 .nb-l i{font-style:normal;color:var(--amber)}
+.nb-night{position:absolute;right:0;top:26px;height:12px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(135deg,#0008 0 3px,#0000 3px 7px)}
 
 @media(max-width:600px){
   .nb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"lo hi" "tr tr";row-gap:2px;margin-top:14px}
@@ -614,19 +615,27 @@ function tonightOf(N){const now=NOW();return now.getHours()<6?N[0]:(N.find(n=>ym
 const RAMP=[[10,[96,72,210]],[20,[52,104,235]],[28,[64,146,255]],[32,[79,200,255]],[38,[72,214,204]],[45,[89,217,142]],[55,[164,222,82]],[65,[255,220,70]],[75,[255,170,50]],[85,[255,112,48]],[95,[230,50,40]]];
 const tcol=(el,t)=>{if(el)el.style.color=t==null||isNaN(t)?'':rampColor(t)};
 function rampColor(t){if(t<=RAMP[0][0])return`rgb(${RAMP[0][1]})`;for(let i=1;i<RAMP.length;i++){const[a,ca]=RAMP[i-1],[b,cb]=RAMP[i];if(t<=b){const f=(t-a)/(b-a);return`rgb(${ca.map((c,j)=>Math.round(c+(cb[j]-c)*f)).join(',')})`}}return`rgb(${RAMP[RAMP.length-1][1]})`}
-function renderNightBar(n){const D=FC.daily,now=NOW();
+// timeline from now until tomorrow's sunrise: position = time, color = temperature
+function tempLerp(t){const H=FC.hourly,T=H._T;for(let i=1;i<T.length;i++){if(T[i]>=t){const a=H.temperature_2m[i-1],b=H.temperature_2m[i];if(a==null||b==null)return b??a;return a+(b-a)*(t-T[i-1])/(T[i]-T[i-1])}}return tempAt(t)}
+function renderNightBar(n){const D=FC.daily,now=NOW(),H=FC.hourly;
   const set=sunTimes(n.start,S.lat,S.lon).set,rise=sunTimes(n.morning,S.lat,S.lon).rise;
-  const afterSet=now>set,hiDay=afterSet?n.morning:n.start,di=D.time.indexOf(ymd(hiDay)),hi=D.temperature_2m_max[di];
-  const tSet=tempAt(set),tRise=tempAt(rise),lo=Math.min(n.air,n.plant,tRise??99),top=Math.max(hi,tSet??-99);
-  const span=(top-lo)||1,x=t=>Math.max(0,Math.min(100,(t-lo)/span*100));
-  const stops=[];for(let k=0;k<=16;k++){const t=lo+span*k/16;stops.push(rampColor(t)+' '+(k/16*100).toFixed(1)+'%')}
+  const t0=now,t1=new Date(Math.max(+rise,+now+36e5)),span=t1-t0,x=t=>Math.max(0,Math.min(100,(t-t0)/span*100));
+  const live=parseFloat(($('nowTemp')||{}).textContent),tNow=isNaN(live)?tempLerp(now):live,tRise=tempLerp(rise);
+  const stops=[];for(let k=0;k<=24;k++){const t=k===0?tNow:tempLerp(new Date(+t0+span*k/24));if(t!=null)stops.push(rampColor(t)+' '+(k/24*100).toFixed(1)+'%')}
+  let hiT=null,hiAt=null;if(now<set){H._T.forEach((t,i)=>{if(t>=now&&t<=set&&H.temperature_2m[i]!=null&&(hiT==null||H.temperature_2m[i]>hiT)){hiT=H.temperature_2m[i];hiAt=t}});
+    const di=D.time.indexOf(ymd(now));if(di>=0&&D.temperature_2m_max[di]!=null&&hiT!=null)hiT=Math.max(hiT,D.temperature_2m_max[di]);
+    if(hiAt&&(hiAt-now<45*6e4||hiT<=tNow+0.5))hiAt=null}
   const lab=(t,cls,txt)=>{const p=x(t),side=p<14?' l':p>86?' r':'';return`<div class="nb-m" style="left:${p}%"></div><div class="nb-l ${cls}${side}" style="left:${p}%">${txt}</div>`};
+  const deg=t=>`<b style="color:${rampColor(t)}">${r0(t)}°</b>`;
   const beds=Math.round(n.plant)<Math.round(n.air)?` · beds ${r0(n.plant)}°`:'';
-  $('nightbar').innerHTML=`<div class="nb"><div class="nb-end lo">Tonight's low<b style="color:${rampColor(n.air)}">${r0(n.air)}°</b>${esc(hFmt(n.at))}${beds}</div>
+  const nightL=now<set?x(set):0;
+  $('nightbar').innerHTML=`<div class="nb"><div class="nb-end lo">Now${deg(tNow)}${esc(tFmt(now))}</div>
     <div class="nb-track"><div class="nb-bar" style="background:linear-gradient(90deg,${stops.join(',')})"></div>
-    ${tSet!=null&&!afterSet?lab(tSet,'up',`<i>Sunset</i> ${esc(tFmt(set))} · ${r0(tSet)}°`):''}
-    ${tRise!=null?lab(tRise,'dn',`<i>Sunrise</i> ${esc(tFmt(rise))} · ${r0(tRise)}°`):''}</div>
-    <div class="nb-end hi">${afterSet?"Tomorrow's high":"Today's high"}<b style="color:${rampColor(hi)}">${r0(hi)}°</b>${afterSet?esc(wkFmt(hiDay)):'forecast'}</div></div>`}
+    <div class="nb-night" style="left:${nightL}%"></div>
+    ${now<set?lab(set,'up',`<i>Sunset</i> ${esc(tFmt(set))}`):''}
+    ${hiAt?lab(hiAt,'dn',`<i>High</i> ${r0(hiT)}° · ${esc(hFmt(hiAt))}`):''}
+    ${n.at>now?lab(n.at,'dn',`<i>Low</i> ${r0(n.air)}° · ${esc(hFmt(n.at))}${beds}`):''}</div>
+    <div class="nb-end hi">Sunrise${tRise!=null?deg(tRise):''}${esc(tFmt(rise))}</div></div>`}
 function renderTonight(){if(!FC)return;const now=NOW(),n=tonightOf(nights(FC.hourly));if(!n)return;
   const[lab,cls]=LV[n.level],v=$('tnVerdict');v.textContent=lab;v.className='verdict '+cls;
   $('tnLab').textContent=(n.start<=now?'Rest of tonight':'Tonight')+' · '+wkFmt(n.start)+' night';
