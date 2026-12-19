@@ -250,6 +250,17 @@ html.walla .btn{border-color:rgba(245,199,90,.5);background:rgba(245,199,90,.10)
 html.walla .holo::after{background:radial-gradient(rgba(245,199,90,.4),transparent 70%)}
 html.walla .holo svg{filter:drop-shadow(0 0 10px rgba(245,199,90,.5))}
 html.walla .tip{border-color:var(--amber);background:#24170df2}
+
+/* holiday badges sit on the top edge of each forecast day */
+.days{padding-top:19px}
+.day{position:relative}
+.hol{position:absolute;top:-19px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:26px;padding:0 5px;border-radius:13px;background:var(--bg);border:1px solid var(--line);white-space:nowrap;z-index:1}
+.hol svg{width:18px!important;height:18px!important;margin:0!important;filter:none!important;display:block}
+.hol.named{padding:0 9px 0 6px;border-color:var(--amber)}
+.hol span{font-size:11px;font-weight:700;color:var(--amber);letter-spacing:.01em}
+@media (min-width:900px) and (max-height:1000px){.days{padding-top:17px;gap:7px}.hol{top:-17px;height:24px}.hol svg{width:16px!important;height:16px!important}.hol span{font-size:10px}.hol.named{padding:0 7px 0 5px}
+  #forecast h2{margin-bottom:0}#forecast .sub{margin-bottom:2px}html.paris .day .note,html.paris .day .w{line-height:1.22}html.paris .day .t{line-height:1.15}.day{padding:6px 5px 6px}.day .tag{margin-top:2px;padding:0 5px;line-height:1.35}.day svg{width:40px;height:40px}.day .dt{line-height:1.2}}
+@media(max-width:600px){.days{padding-top:0;gap:18px}.day{margin-top:8px}.hol{left:auto;right:10px;transform:none;top:-15px}}
 /* weather hologram animation */
 @media(prefers-reduced-motion:no-preference){
   .fall{animation:fall 1.4s linear infinite}.fall.d1{animation-delay:-.45s}.fall.d2{animation-delay:-.9s}
@@ -634,13 +645,56 @@ function renderTonight(){if(!FC)return;const now=NOW(),n=tonightOf(nights(FC.hou
   if(n.level!=='ok'&&n.dew!=null)why+=n.dew<n.plant-2?` Dew point is low (${r0(n.dew)}°): expect a dry freeze with little visible frost, but tender plants still get hurt.`:` Dew point ${r0(n.dew)}°: expect white frost on leaves and covers.`;
   $('tnWhy').textContent=why}
 
+
+/* ---------- Holiday and season icons for the 10-day forecast ---------- */
+const HI={
+ tree:'<path d="M12 2l1 2.2 2.4.2-1.8 1.6.6 2.3L12 7.1 9.8 8.3l.6-2.3L8.6 4.4 11 4.2z" fill="#ffd34d"/><path d="M12 7l5 6h-2.5l4 5H5.5l4-5H7z" fill="#2e9e55"/><rect x="10.6" y="18" width="2.8" height="3.5" fill="#8a5a2b"/><circle cx="10" cy="12.5" r="1" fill="#ff4d4d"/><circle cx="14" cy="15.5" r="1" fill="#4fc3ff"/><circle cx="11" cy="16.5" r="1" fill="#ffd34d"/>',
+ gift:'<rect x="4" y="9" width="16" height="12" rx="1.5" fill="#e0453a"/><rect x="3" y="7" width="18" height="4" rx="1" fill="#f0584c"/><rect x="10.8" y="7" width="2.4" height="14" fill="#ffd34d"/><path d="M12 7c-2-3.5-6-3-5-.5.6 1.3 3.2.5 5 .5zm0 0c2-3.5 6-3 5-.5-.6 1.3-3.2.5-5 .5z" fill="#ffd34d"/>',
+ ornament:'<rect x="10.5" y="3" width="3" height="3" rx=".6" fill="#d9b44a"/><circle cx="12" cy="14" r="7.5" fill="#d93a4a"/><path d="M4.8 12.5h14.4M5.2 16h13.6" stroke="#ffd34d" stroke-width="1.4"/><circle cx="9.5" cy="11" r="1.4" fill="#fff" opacity=".6"/>',
+ cane:'<path d="M15 21V8a3.5 3.5 0 0 0-7 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M15 21V8a3.5 3.5 0 0 0-7 0" fill="none" stroke="#e0453a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2.2 2.2"/>',
+ snow:'<g stroke="#dff4ff" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></g>',
+ star:'<path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7z" fill="#ffd34d" stroke="#e6a817" stroke-width=".8"/>',
+ bell:'<path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="#f2c14e"/><circle cx="12" cy="18.5" r="2" fill="#d99a1e"/><path d="M8 5l-2-2M16 5l2-2" stroke="#2e9e55" stroke-width="1.6" stroke-linecap="round"/>',
+ holly:'<path d="M12 12c-2-4-6-4-8-2 2 0 2 2 1 3 2-1 4 0 7-1zm0 0c2-4 6-4 8-2-2 0-2 2-1 3-2-1-4 0-7-1z" fill="#2e9e55"/><circle cx="11" cy="13.5" r="1.8" fill="#e0453a"/><circle cx="13.5" cy="13.8" r="1.8" fill="#e0453a"/><circle cx="12.2" cy="11.6" r="1.8" fill="#e0453a"/>',
+ fireworks:'<g stroke-width="1.8" stroke-linecap="round"><path d="M12 12V3M12 12l6.4-6.4M12 12h9M12 12l6.4 6.4M12 12v9M12 12l-6.4 6.4M12 12H3M12 12L5.6 5.6" stroke="#ffd34d"/></g><circle cx="12" cy="12" r="2" fill="#ff6fa8"/>',
+ party:'<path d="M3 21l5-14 9 9z" fill="#f2c14e"/><path d="M6 13l3 3M7.5 9l6 6" stroke="#e0453a" stroke-width="1.4"/><circle cx="16" cy="5" r="1.3" fill="#4fc3ff"/><circle cx="20" cy="9" r="1.3" fill="#ff6fa8"/><path d="M13 4l1-2M19 12l2 .5" stroke="#9fe0b3" stroke-width="1.6" stroke-linecap="round"/>',
+ heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff4d6d"/>',
+ clover:'<g fill="#2e9e55"><circle cx="12" cy="7.5" r="3.6"/><circle cx="7.6" cy="12" r="3.6"/><circle cx="16.4" cy="12" r="3.6"/></g><path d="M12 12l2 9" stroke="#2e9e55" stroke-width="1.8" stroke-linecap="round"/>',
+ egg:'<path d="M12 3c-4 0-7 6-7 10.5A7 7 0 0 0 19 13.5C19 9 16 3 12 3z" fill="#b9a6ff"/><path d="M5.3 12l2.3-1.5 2.4 1.5 2-1.5 2 1.5 2.4-1.5 2.3 1.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="12" cy="16" r="1.4" fill="#ffd34d"/>',
+ flag:'<rect x="3" y="5" width="18" height="13" rx="1" fill="#fff"/><g fill="#d93a4a"><rect x="3" y="5" width="18" height="1.9"/><rect x="3" y="8.7" width="18" height="1.9"/><rect x="3" y="12.4" width="18" height="1.9"/><rect x="3" y="16.1" width="18" height="1.9"/></g><rect x="3" y="5" width="8" height="7.4" fill="#2f4fa8"/>',
+ tricolor:'<rect x="3" y="5" width="6" height="14" fill="#2f4fa8"/><rect x="9" y="5" width="6" height="14" fill="#fff"/><rect x="15" y="5" width="6" height="14" fill="#e0453a"/>',
+ pumpkin:'<ellipse cx="12" cy="14" rx="8.5" ry="6.8" fill="#f28c28"/><path d="M12 7.5c-1.6 3-1.6 10 0 13M12 7.5c1.6 3 1.6 10 0 13" stroke="#d96f10" stroke-width="1.3" fill="none"/><path d="M12 7.5V4.5l2-1" stroke="#2e9e55" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+ leaf:'<path d="M12 2l1.6 3.4 3-1-.8 3.4 3.6.6-2.6 2.4 1.8 1.2-4 .9.3 2.6-2.9-1.6-2.9 1.6.3-2.6-4-.9 1.8-1.2L4.6 8.4l3.6-.6-.8-3.4 3 1z" fill="#e0782a"/><path d="M12 13v8" stroke="#8a5a2b" stroke-width="1.6" stroke-linecap="round"/>',
+ flower:'<g fill="#ff8fb7"><circle cx="12" cy="6.5" r="3"/><circle cx="17" cy="10" r="3"/><circle cx="15" cy="15.5" r="3"/><circle cx="9" cy="15.5" r="3"/><circle cx="7" cy="10" r="3"/></g><circle cx="12" cy="11.2" r="2.4" fill="#ffd34d"/>',
+ tie:'<path d="M10 3h4l-1 3 2.5 10L12 21l-3.5-5L11 6z" fill="#4f7fd9"/><path d="M10 3h4l-1 3h-2z" fill="#2f4fa8"/>'
+};
+const hicon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${HI[k]}</svg>`;
+function nthDow(y,m,dow,n){const d=new Date(y,m,1);let c=0;for(let i=1;i<=31;i++){d.setDate(i);if(d.getMonth()!==m)break;if(d.getDay()===dow&&++c===n)return i}return 0}
+function lastDow(y,m,dow){const d=new Date(y,m+1,0);while(d.getDay()!==dow)d.setDate(d.getDate()-1);return d.getDate()}
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return[mo-1,da]}
+function holidayOf(d){const y=d.getFullYear(),m=d.getMonth(),dd=d.getDate(),dow=d.getDay(),is=(mm,x)=>m===mm&&dd===x;
+  const [em,ed]=easter(y);
+  const list=[[is(0,1),"New Year's Day",'party'],[is(0,nthDow(y,0,1,3)),'MLK Day','flag'],[is(1,14),"Valentine's Day",'heart'],[is(1,nthDow(y,1,1,3)),"Presidents' Day",'flag'],
+    [is(2,17),"St. Patrick's Day",'clover'],[is(em,ed),'Easter','egg'],[is(4,nthDow(y,4,0,2)),"Mother's Day",'flower'],[is(4,lastDow(y,4,1)),'Memorial Day','flag'],
+    [is(5,nthDow(y,5,0,3)),"Father's Day",'tie'],[is(5,19),'Juneteenth','star'],[is(6,4),'Independence Day','fireworks'],[LID==='paris'&&is(6,14),'Bastille Day','tricolor'],
+    [is(8,nthDow(y,8,1,1)),'Labor Day','flag'],[is(9,31),'Halloween','pumpkin'],[is(10,11),"Veterans Day",'flag'],[is(10,nthDow(y,10,4,4)),'Thanksgiving','leaf'],
+    [is(11,24),'Christmas Eve','gift'],[is(11,25),'Christmas','tree'],[is(11,31),"New Year's Eve",'fireworks']];
+  for(const [hit,name,k] of list)if(hit)return{name,k};return null}
+// festive decoration on ordinary days of the holiday season
+function seasonOf(d){const m=d.getMonth(),dd=d.getDate(),n=Math.floor(d.getTime()/864e5);
+  if(m===11)return['ornament','cane','snow','star','bell','holly'][n%6];
+  if(m===9&&dd>=24)return'pumpkin';
+  if(m===10&&dd>=20)return'leaf';
+  return null}
+function holidayBadge(d){const h=holidayOf(d);if(h)return`<div class="hol named" title="${esc(h.name)}">${hicon(h.k)}<span>${esc(h.name)}</span></div>`;
+  const k=seasonOf(d);return k?`<div class="hol">${hicon(k)}</div>`:''}
 function renderDays(){if(!FC)return;const D=FC.daily,H=FC.hourly,N=nights(H),today=ymd(NOW());let html='';
   D.time.forEach((ds,i)=>{if(ds<today)return;const d=pLocal(ds),nt=N.find(n=>ymd(n.start)===ds);
     let fl=null;H._T.forEach((t,j)=>{if(ymd(t)===ds&&(H.precipitation_probability[j]??0)>=30&&H.freezing_level_height[j]!=null){const f=H.freezing_level_height[j]*3.281-1000;fl=fl==null?f:Math.min(fl,f)}});
     const w=wxKind(D.weather_code[i],{rain:D.rain_sum[i],snow:D.snowfall_sum[i],gust:D.wind_gusts_10m_max[i]});
     const sn=D.snowfall_sum[i]||0;let snow='';if(sn>=0.05)snow=`<span class="tag tg-snow">Snow ${r1(sn)} in</span>`;else if(fl!=null&&fl<1200)snow=`<span class="tag tg-snow">Snow possible</span>`;
     const tag=nt&&nt.level!=='ok'?`<span class="tag tg-${nt.level}">${esc(LV[nt.level][0])} ${r0(nt.plant)}°</span>`:'';
-    html+=`<div class="day ${nt?'f-'+nt.level:''}"><div class="dn">${ds===today?'Today':esc(wkFmt(d))}</div><span class="note dt">${esc(dFmt(d))}</span>${icon(w.k,false)}
+    html+=`<div class="day ${nt?'f-'+nt.level:''}">${holidayBadge(d)}<div class="dn">${ds===today?'Today':esc(wkFmt(d))}</div><span class="note dt">${esc(dFmt(d))}</span>${icon(w.k,false)}
       <div class="t"><b style="color:${rampColor(D.temperature_2m_max[i])}">${r0(D.temperature_2m_max[i])}°</b> <span style="color:${rampColor(D.temperature_2m_min[i])}">${r0(D.temperature_2m_min[i])}°</span></div><div class="w">${esc(w.l)}</div>
       <div class="note rn">Rain ${r0(D.precipitation_probability_max[i])}% · ${r1(D.precipitation_sum[i])} in</div>
       ${fl!=null?`<div class="note sl">Snow level ${fl<0?'sea level':(Math.round(fl/100)*100).toLocaleString()+' ft'}</div>`:''}${tag}${snow}</div>`});
