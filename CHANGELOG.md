@@ -10,6 +10,7 @@ numbered one by one.
 
 | Version | Build | Date | Change |
 | --- | --- | --- | --- |
+| 1.13.1 | 43 | 2026-12-19 | Seahawks scorebug: record and timeout bars spread apart |
 | 1.13.0 | 42 | 2026-12-19 | Seahawks tab updates itself every 5 seconds during a game and the game clock counts down between updates (the wall iPad copy stays manual) |
 | 1.12.0 | 41 | 2026-12-19 | Seahawks scorebug: quarter scores and last three drives per team, boxed scores, outline around the team with the ball, record beside the timeouts |
 | 1.11.2 | 40 | 2026-12-19 | Football icon on the Has Ball tag |
