@@ -681,13 +681,8 @@ function holidayOf(d){const y=d.getFullYear(),m=d.getMonth(),dd=d.getDate(),dow=
     [is(11,24),'Christmas Eve','gift'],[is(11,25),'Christmas','tree'],[is(11,31),"New Year's Eve",'fireworks']];
   for(const [hit,name,k] of list)if(hit)return{name,k};return null}
 // festive decoration on ordinary days of the holiday season
-function seasonOf(d){const m=d.getMonth(),dd=d.getDate(),n=Math.floor(d.getTime()/864e5);
-  if(m===11)return['ornament','cane','snow','star','bell','holly'][n%6];
-  if(m===9&&dd>=24)return'pumpkin';
-  if(m===10&&dd>=20)return'leaf';
-  return null}
 function holidayBadge(d){const h=holidayOf(d);if(h)return`<div class="hol named" title="${esc(h.name)}">${hicon(h.k)}<span>${esc(h.name)}</span></div>`;
-  const k=seasonOf(d);return k?`<div class="hol">${hicon(k)}</div>`:''}
+  return''}
 function renderDays(){if(!FC)return;const D=FC.daily,H=FC.hourly,N=nights(H),today=ymd(NOW());let html='';
   D.time.forEach((ds,i)=>{if(ds<today)return;const d=pLocal(ds),nt=N.find(n=>ymd(n.start)===ds);
     let fl=null;H._T.forEach((t,j)=>{if(ymd(t)===ds&&(H.precipitation_probability[j]??0)>=30&&H.freezing_level_height[j]!=null){const f=H.freezing_level_height[j]*3.281-1000;fl=fl==null?f:Math.min(fl,f)}});
