@@ -72,7 +72,7 @@ body{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-size:14px;line
 .to i{display:inline-block;width:14px;height:5px;border-radius:2px;margin-right:4px;background:rgba(255,255,255,.25);vertical-align:middle}
 .to i.on{background:#fff}
 .pb{margin-top:5px;font-size:12px;line-height:1.2}
-.poss{display:inline-block;visibility:hidden;background:#69BE28;color:#06210A;font-weight:700;padding:2px 7px;border-radius:4px}
+.poss{display:block;text-align:center;white-space:nowrap;visibility:hidden;background:#69BE28;color:#06210A;font-weight:700;padding:2px 7px;border-radius:4px}
 .poss.on{visibility:visible}
 .poss svg{width:18px;height:11px;vertical-align:-1px;margin-right:5px}
 .bc{width:230px;background:#0F1826;text-align:center;padding:8px 6px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
@@ -191,7 +191,7 @@ footer a{color:inherit}
   .field{padding-top:46%}
   .ez span{font-size:16px;letter-spacing:3px}.yn{font-size:14px;letter-spacing:2px}
   #chip{font-size:13px}#over .v{font-size:30px}#flash{font-size:26px}
-  .hs{display:none}
+  .hs,#ld,#rd{display:none}
   .cols{display:block;margin:0}.cols>div{margin:10px 0 0}
   .odds div{-webkit-flex:1 1 44%;flex:1 1 44%}
 }
@@ -208,7 +208,7 @@ footer a{color:inherit}
 
   <div class="row bug cond" id="bug">
     <div class="bt" id="bl" style="background:#002244">
-      <div class="inf"><div class="nm"><span id="ln">Seahawks</span></div><div class="sub"><span class="rc" id="lr"></span><span class="to" id="lt"></span></div><div class="pb"><span class="poss" id="lp"><svg viewBox="0 0 20 12" aria-hidden="true"><ellipse cx="10" cy="6" rx="9" ry="5" fill="#7A3F1A" stroke="#06210A" stroke-width="1"/><path d="M6.5 6h7M8 4.6v2.8M10 4.6v2.8M12 4.6v2.8" stroke="#fff" stroke-width="1" fill="none"/></svg>HAS BALL</span></div></div>
+      <div class="inf"><div class="nm"><span id="ln">Seahawks</span></div><div class="sub"><span class="rc" id="lr"></span><span class="to" id="lt"></span></div><div class="pb"><span class="poss" id="lp"><svg viewBox="0 0 20 12" aria-hidden="true"><ellipse cx="10" cy="6" rx="9" ry="5" fill="#7A3F1A" stroke="#06210A" stroke-width="1"/><path d="M6.5 6h7M8 4.6v2.8M10 4.6v2.8M12 4.6v2.8" stroke="#fff" stroke-width="1" fill="none"/></svg>HAS BALL<span id="ld"></span></span></div></div>
       <div class="fill" id="lf"></div>
       <div class="sc" id="ls"></div>
     </div>
@@ -216,7 +216,7 @@ footer a{color:inherit}
     <div class="bt r" id="br" style="background:#1B2638">
       <div class="sc" id="rs"></div>
       <div class="fill" id="rf"></div>
-      <div class="inf"><div class="nm"><span id="rn">&nbsp;</span></div><div class="sub"><span class="to" id="rt"></span><span class="rc" id="rr"></span></div><div class="pb"><span class="poss" id="rp"><svg viewBox="0 0 20 12" aria-hidden="true"><ellipse cx="10" cy="6" rx="9" ry="5" fill="#7A3F1A" stroke="#06210A" stroke-width="1"/><path d="M6.5 6h7M8 4.6v2.8M10 4.6v2.8M12 4.6v2.8" stroke="#fff" stroke-width="1" fill="none"/></svg>HAS BALL</span></div></div>
+      <div class="inf"><div class="nm"><span id="rn">&nbsp;</span></div><div class="sub"><span class="to" id="rt"></span><span class="rc" id="rr"></span></div><div class="pb"><span class="poss" id="rp"><svg viewBox="0 0 20 12" aria-hidden="true"><ellipse cx="10" cy="6" rx="9" ry="5" fill="#7A3F1A" stroke="#06210A" stroke-width="1"/><path d="M6.5 6h7M8 4.6v2.8M10 4.6v2.8M12 4.6v2.8" stroke="#fff" stroke-width="1" fill="none"/></svg>HAS BALL<span id="rd"></span></span></div></div>
     </div>
   </div>
   <div class="row wp cond" id="wp"><div class="a" id="wpa"></div><div class="b" id="wpb"></div></div>
@@ -270,7 +270,7 @@ footer a{color:inherit}
 
   <footer>
     <p>Scores, plays, standings and playoff odds come from ESPN's public feeds, which are unofficial and can run 15&ndash;45 seconds behind TV. During a game this page updates itself every 5 seconds while it is open; Refresh forces an update. Playoff odds are ESPN's Football Power Index simulation. The scenario lines are simple win-loss math and ignore tiebreakers. Team names and colors are shown for personal use; this page is not affiliated with the NFL or any team.</p>
-    <p>Here and There &middot; Built by Chad &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md">v1.13.1 &middot; build 43</a></p>
+    <p>Here and There &middot; Built by Chad &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md">v1.14.0 &middot; build 44</a></p>
   </footer>
 </div>
 <script>
@@ -407,6 +407,8 @@ function drawBug(){
   txt("vn", (state === "pre" ? fmtTime(when) + " · " : "") + venue + (w && w.temperature != null && state === "in" ? " · " + w.temperature + "°F" : ""));
   var pos = live ? String(sit.possession || "") : "";
   var lb = pos && pos === String(g.sea.id), rb = pos && pos === String(g.opp.id);
+  var dd = sit.down >= 1 && sit.down <= 4 ? " · " + String(sit.shortDownDistanceText || (ord(sit.down) + " & " + sit.distance)).toUpperCase() : "";
+  txt("ld", lb ? dd : ""); txt("rd", rb ? dd : "");
   $("lp").className = "poss" + (lb ? " on" : ""); $("ln").parentNode.parentNode.className = "inf" + (lb ? " hb" : "");
   $("rp").className = "poss" + (rb ? " on" : ""); $("rn").parentNode.parentNode.className = "inf" + (rb ? " hb" : "");
   timeouts("lt", live ? (g.seaHome ? sit.homeTimeouts : sit.awayTimeouts) : null);
