@@ -10,6 +10,8 @@ numbered one by one.
 
 | Version | Build | Date | Change |
 | --- | --- | --- | --- |
+| 1.16.1 | 49 | 2026-12-20 | Fix: Solar tab button restored on the Seahawks page (build 48 dropped it by mistake); version numbers brought back in step on every page |
+| 1.16.0 | 48 | 2026-12-20 | Seahawks playoff picture redesigned: L-shaped chances card, playoff chance averaged from several sources, matchup today, finish-at strip, Road to the Super Bowl game tiles, weekly rooting guide, compact race card with an in-the-hunt section |
 | 1.15.1 | 47 | 2026-12-19 | Solar tab: two-column wide layout for computers; phone layout unchanged |
 | 1.15.0 | 46 | 2026-12-19 | Solar tab: sun times and path, UV index, solar production for a 10 kW system, roof pitch and direction (north included), design temps, for 10 locations |
 | 1.14.1 | 45 | 2026-12-19 | Seahawks tab: season table no longer runs off the side of phone screens |

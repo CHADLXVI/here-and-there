@@ -24,7 +24,7 @@ A fifth tab ([`/seahawks/`](https://chadlxvi.github.io/here-and-there/seahawks/)
 - **During a game** — score, clock, timeouts and win chance, and a drawn field in the home team's colors with the ball spot, line of scrimmage, first-down line and the current drive, plus the last play, team stats, leaders and scoring plays.
 - **Between games** — a countdown to the next kickoff, every result so far, and the playoff picture: ESPN's playoff odds, the conference race, and plain win-loss scenarios (which ignore tiebreakers).
 
-Data comes from ESPN's public JSON feeds, which are unofficial and may change. During a game the page updates itself every 5 seconds while it is open, and the game clock counts down between updates (an estimate, re-synced on every update). The wall-panel copy sets `AUTO = false` and loads only when opened or when Refresh is tapped. It is written in ES5 with no CSS grid so the same file also runs on an iOS 9 iPad.
+Data comes from ESPN's public JSON feeds, which are unofficial and may change. The headline playoff chance is an average of several sources: a scheduled GitHub Action (`.github/workflows/playoff-odds.yml`, running `tools/playoff_odds.py`) reads them every three hours and saves `playoff-odds.json` to the `data` branch, which the page loads. It writes to `data`, not `main`, so the build number keeps counting real edits only. During a game the page updates itself every 5 seconds while it is open, and the game clock counts down between updates (an estimate, re-synced on every update). The wall-panel copy sets `AUTO = false` and loads only when opened or when Refresh is tapped. It is written in ES5 with no CSS grid so the same file also runs on an iOS 9 iPad.
 
 ## Solar tab
 

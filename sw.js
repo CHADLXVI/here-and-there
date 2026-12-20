@@ -11,7 +11,7 @@
 
 // Bump on every deploy, together with the version and build number in both
 // pages and CHANGELOG.md.
-var CACHE = "here-and-there-v37";
+var CACHE = "here-and-there-v38";
 
 var SHELL = [
   "./",
@@ -67,6 +67,7 @@ self.addEventListener("fetch", function (e) {
   if (url.hostname.indexOf("weather.gov") !== -1) return;
   // Game scores and standings: live or not at all.
   if (url.hostname.indexOf("espn.com") !== -1) return;
+  if (url.hostname.indexOf("githubusercontent.com") !== -1) return;
 
   // The page itself: network first, so a new deploy is picked up straight
   // away when online, and the cached copy answers when offline.
