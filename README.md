@@ -26,6 +26,10 @@ A fifth tab ([`/seahawks/`](https://chadlxvi.github.io/here-and-there/seahawks/)
 
 Data comes from ESPN's public JSON feeds, which are unofficial and may change. During a game the page updates itself every 5 seconds while it is open, and the game clock counts down between updates (an estimate, re-synced on every update). The wall-panel copy sets `AUTO = false` and loads only when opened or when Refresh is tapped. It is written in ES5 with no CSS grid so the same file also runs on an iOS 9 iPad.
 
+## Solar tab
+
+A sixth tab ([`/solar/`](https://chadlxvi.github.io/here-and-there/solar/)) covers the sun for a ZIP code or city: sunrise, sunset and the sun's path, a UV index estimate with time to burn, and a deep dive (clearness by month, analemma, equation of time). Solar System Info at the bottom shows production for a 10 kW system (NLR PVWatts v8), a roof pitch and direction table including north faces, best tilts and design temperatures. Production and weather figures are built into the page for 10 locations (Chehalis, Olympia, Seattle, Tacoma, Vancouver, Portland, Walla Walla, Spokane, Yakima, Paris); sun times and UV are computed live in the browser. Not on the wall iPad copy.
+
 ## What it shows
 
 - **Two live clocks**, in 12-hour and 24-hour at the same time

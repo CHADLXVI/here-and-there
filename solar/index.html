@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar &middot; Here and There</title>
+<meta name="theme-color" content="#0b0f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="icon" href="../icon-192.png">
+<meta name="claude:search" content="A dark-themed solar and sun page for a family dashboard app. Enter a ZIP code or city to see expected solar panel production per kW, peak sun hours, how roof pitch and direction change output, design temperatures, today's sunrise, sunset and sun path, UV index with time to sunburn, and many lesser-known sun facts. Similar to a PVWatts summary combined with a sun calculator and UV forecast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Young+Serif&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f19;--card:#121726;--well:#0f1422;--line:#232b40;--ink:#eceff6;--mute:#98a1b6;--sun:#f29b2c;--sun2:#ffcf6b;--good:#7cbb46;--uv:#c86bd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,.big{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.mute{color:var(--mute)}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stats div{background:var(--well);border-radius:14px;padding:12px}
+.stats small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.stats>div:last-child:nth-child(odd){grid-column:1/-1}
+.stats strong{display:block;font:600 24px Fraunces,Georgia,serif;margin:2px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}
+.top h1{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:32px;flex:1}
+.refresh{background:var(--good);color:#10200a;border:0;border-radius:12px;font:700 15px Archivo,sans-serif;padding:9px 14px;min-height:40px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;order:3;width:100%}
+.tabs a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.2;color:#fff;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.tabs a svg{width:16px;height:16px;flex:none}
+.tabs a.ht{background:linear-gradient(#5a4fd6,#3f34aa)}.tabs a.lh{background:linear-gradient(#2f8a5f,#1d5d40)}
+.tabs a.pa{background:linear-gradient(#c2557f,#86304f)}.tabs a.ww{background:linear-gradient(#e0ad3e,#a8741a);color:#2a1806;border-color:rgba(255,236,190,.5)}
+.tabs a.sh{background:linear-gradient(#0b3a6b,#002244);border-color:#69be28}.tabs a.so{background:linear-gradient(#f5932e,#cf6410)}
+.tabs a.cur{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(0,0,0,.25)}
+.tabs a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+@media(max-width:640px){.tabs{order:-1;width:100%;display:grid;grid-template-columns:1fr 1fr}.tabs a{padding:9px 4px;font-size:13px}}
+</style>
+<div class="top"><h1>Solar</h1><nav class="tabs" aria-label="Switch page"><a class="ht" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Here &amp; There</a><a class="lh" href="../outpost/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 20l7-8 4 4 3-3 8 7z" fill="currentColor"/><path d="M17 4l3 5h-1.6l2.4 4h-7.6l2.4-4H14z" fill="currentColor"/></svg>Logan Hill</a><a class="pa" href="../outpost/?loc=paris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l.9 5.5h-1.8zM10.7 7.6h2.6l1.2 6h-5zM9.3 14.2h5.4l3.3 8.3h-3.2c-.6-2.4-1.6-3.8-2.8-3.8s-2.2 1.4-2.8 3.8H6z" fill="currentColor"/></svg>Paris</a><a class="ww" href="../outpost/?loc=walla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c2.5 0 4 1.2 4.5 3-1.8-.2-3.2.3-4.3 1.4L12 5.5c.2-1.9.6-3.5 1-3.5z" fill="currentColor"/><circle cx="9" cy="9" r="2.3" fill="currentColor"/><circle cx="14" cy="9" r="2.3" fill="currentColor"/><circle cx="11.5" cy="13" r="2.3" fill="currentColor"/><circle cx="6.5" cy="13" r="2.3" fill="currentColor"/><circle cx="16.5" cy="13" r="2.3" fill="currentColor"/><circle cx="9" cy="17" r="2.3" fill="currentColor"/><circle cx="14" cy="17" r="2.3" fill="currentColor"/><circle cx="11.5" cy="21" r="2.3" fill="currentColor"/></svg>Walla Walla</a><a class="sh" href="../seahawks/"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-35 12 12)" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15l6-6M10.6 11.2l2.2 2.2M12.4 9.6l2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Seahawks</a><a class="so cur" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Solar</a></nav><button class="refresh" id="refresh">Refresh</button></div>
+
+<style>
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{display:flex;align-items:center;gap:4px;background:#1a2133;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:0 6px 0 14px;min-height:40px;font:500 15px Archivo,sans-serif}
+.chip.on{background:var(--sun);border-color:var(--sun);color:#2a1500}
+.chip span{padding:8px 0;cursor:pointer}
+.chip b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:400;cursor:pointer;opacity:.75}
+form{display:flex;gap:8px;margin-bottom:6px}
+input{flex:1;background:var(--well);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:16px Archivo,sans-serif;padding:0 14px;min-height:48px}
+input:focus,button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.add{background:var(--sun);color:#2a1500;border:0;border-radius:14px;font:700 16px Archivo,sans-serif;padding:0 18px;min-height:48px}
+#msg{min-height:22px;font-size:14px}
+.jump{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:18px;background:linear-gradient(#f5932e,#cf6410);color:#fff;font:700 19px Archivo,sans-serif;margin-top:4px}
+.jump span{font-size:22px}
+.syshead{font-size:34px;margin:34px 0 0;color:var(--sun2)}
+.totop{display:block;text-align:center;color:var(--sun2);margin-top:18px;padding:12px;font-weight:700;text-decoration:none}
+</style>
+<div class="loc" id="chips"></div>
+<form id="f"><input id="q" placeholder="ZIP code or city" autocomplete="off" inputmode="text"><button class="add">Add</button></form>
+<div id="msg" class="mute"></div>
+<button class="jump" id="jump"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Solar System Info<span>↓</span></button>
+
+<style>
+.hero{background:linear-gradient(160deg,#2a1a08,#121726 60%)}
+.hero .big{font-size:52px;color:var(--sun2)}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:150px;margin-top:16px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bars i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(var(--sun2),var(--sun))}
+.bars em{font-style:normal;font-size:11px;color:var(--mute);margin-bottom:3px}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
+</style>
+
+<style>
+table{width:100%;border-collapse:separate;border-spacing:4px;font-size:15px}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td{text-align:center;border-radius:8px;padding:8px 0;font-weight:700}
+td.nc{outline:2px dashed rgba(255,255,255,.35);outline-offset:-2px}td.nx{color:#4a5268;font-weight:400}
+td.l{text-align:left;font-weight:500;color:var(--ink);background:none;padding-left:2px}
+.p1{background:#3f7a24;color:#fff}.p2{background:#2f5a22;color:#dff0cf}.p3{background:#4a3f1c;color:#f2dc9b}.p4{background:#3a2420;color:#e9b3a4}
+</style>
+
+
+<style>
+#path{width:100%;height:230px;display:block;margin-top:8px}
+</style>
+<section class="card" id="today"></section>
+
+<style>
+.uvbig{display:flex;align-items:center;gap:16px;margin:6px 0 14px}
+.uvdial{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font:600 40px Fraunces,Georgia,serif;flex:none}
+.ubars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:110px;margin-top:10px}
+.ubars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.ubars i{display:block;width:100%;border-radius:5px 5px 2px 2px}
+.ubars em{font-style:normal;font-size:11px;color:var(--mute);margin-bottom:3px}
+</style>
+<section class="card" id="uv"></section>
+
+<style>
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;margin:8px 0 0}
+dt,dd{padding:9px 0;border-top:1px solid var(--line);margin:0}
+dt{color:var(--mute);font-size:15px;padding-right:12px}
+dd{font-weight:700;text-align:right}
+.fine{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<section class="card" id="more"></section>
+<div id="system" style="scroll-margin-top:16px"></div>
+<h2 class="syshead">Solar System Info</h2>
+<section class="card hero" id="hero"></section>
+<section class="card" id="roof"></section>
+<section class="card" id="design"></section>
+<a class="totop" href="#" id="totop">Back to top ↑</a>
+<p class="fine" id="fine"></p>
+<p class="fine" style="text-align:center">Here and There &middot; Built by Chad &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md" style="color:inherit">v1.15.0 &middot; build 46</a></p>
+</main>
+
+<script>
+{
+const DATA={"Chehalis, WA": {"n": "Chehalis, WA", "lat": 46.662, "lon": -122.964, "tz": "America/Los_Angeles", "decl": 15.0, "pct": [[87, 87, 87, 87, 87], [85, 90, 93, 92, 87], [82, 92, 97, 95, 86], [80, 93, 99, 96, 84], [77, 92, 100, 96, 82], [74, 91, 100, 96, 80], [72, 90, 99, 95, 79]], "opt": 34, "wopt": 60, "ghi": [1.07, 1.66, 3.05, 4.28, 5.15, 6.0, 6.85, 5.52, 4.02, 2.44, 1.29, 0.81], "cmf": [0.58, 0.57, 0.67, 0.69, 0.7, 0.75, 0.9, 0.83, 0.79, 0.72, 0.62, 0.53], "diffuse": 37, "cloud": 66, "recLow": 8, "avgLow": 20, "hotHigh": 78, "recHigh": 110, "snowIn": 13.6, "snowDays": 13, "src": "PVWatts v8 (NLR, NSRDB TMY)", "ac": [30, 54, 83, 96, 116, 122, 137, 134, 107, 69, 39, 39], "acA": 1025, "psh": [1.21, 2.47, 3.45, 4.25, 5.05, 5.62, 6.22, 6.1, 4.92, 2.91, 1.62, 1.57], "pshA": 3.78, "cf": 11.7, "stDist": 1.1, "north": [87, 78, 70, 61], "sopt": 22}, "Olympia, WA": {"n": "Olympia, WA", "lat": 47.037, "lon": -122.9, "tz": "America/Los_Angeles", "decl": 15.2, "pct": [[86, 86, 86, 86, 86], [84, 90, 93, 91, 87], [82, 92, 97, 95, 86], [79, 92, 99, 96, 84], [76, 92, 100, 96, 82], [74, 91, 100, 96, 80], [72, 90, 99, 95, 78]], "opt": 34, "wopt": 60, "ghi": [1.02, 1.65, 3.02, 4.31, 5.24, 6.02, 6.8, 5.53, 3.92, 2.35, 1.23, 0.78], "cmf": [0.55, 0.57, 0.67, 0.71, 0.72, 0.77, 0.9, 0.85, 0.79, 0.72, 0.61, 0.51], "diffuse": 36, "cloud": 66, "recLow": 14, "avgLow": 23, "hotHigh": 79, "recHigh": 108, "snowIn": 12.5, "snowDays": 11, "src": "PVWatts v8 (NLR, NSRDB TMY)", "ac": [36, 53, 82, 102, 125, 127, 140, 137, 107, 71, 46, 35], "acA": 1063, "psh": [1.47, 2.4, 3.43, 4.49, 5.49, 5.87, 6.33, 6.19, 4.91, 2.99, 1.94, 1.42], "pshA": 3.91, "cf": 12.1, "stDist": 0.9, "north": [86, 78, 69, 61], "sopt": 22}, "Seattle, WA": {"n": "Seattle, WA", "lat": 47.606, "lon": -122.332, "tz": "America/Los_Angeles", "decl": 15.2, "pct": [[86, 86, 86, 86, 86], [84, 89, 92, 91, 86], [81, 91, 97, 94, 85], [78, 92, 99, 96, 84], [75, 91, 100, 97, 82], [73, 90, 100, 96, 80], [70, 89, 99, 95, 78]], "opt": 36, "wopt": 60, "ghi": [1.01, 1.6, 3.04, 4.39, 5.2, 6.02, 6.7, 5.41, 3.77, 2.28, 1.24, 0.8], "cmf": [0.55, 0.56, 0.68, 0.72, 0.72, 0.77, 0.89, 0.84, 0.76, 0.71, 0.64, 0.54], "diffuse": 36, "cloud": 65, "recLow": 10, "avgLow": 20, "hotHigh": 75, "recHigh": 100, "snowIn": 10.0, "snowDays": 10, "src": "PVWatts v8 (NLR, NSRDB TMY)", "ac": [44, 58, 84, 117, 136, 129, 141, 143, 105, 72, 42, 37], "acA": 1109, "psh": [1.76, 2.61, 3.48, 5.12, 5.94, 5.86, 6.29, 6.37, 4.71, 3.02, 1.72, 1.46], "pshA": 4.03, "cf": 12.7, "stDist": 0.5, "north": [86, 77, 68, 60], "sopt": 23}, "Tacoma, WA": {"n": "Tacoma, WA", "lat": 47.253, "lon": -122.444, "tz": "America/Los_Angeles", "decl": 15.2, "pct": [[86, 86, 86, 86, 86], [84, 89, 92, 91, 86], [81, 91, 97, 94, 85], [78, 92, 99, 96, 83], [76, 92, 100, 96, 82], [73, 91, 100, 96, 80], [71, 89, 99, 95, 78]], "opt": 36, "wopt": 60, "ghi": [1.07, 1.71, 3.15, 4.46, 5.33, 6.16, 6.85, 5.57, 3.94, 2.38, 1.29, 0.8], "cmf": [0.58, 0.59, 0.7, 0.74, 0.74, 0.79, 0.91, 0.87, 0.8, 0.74, 0.66, 0.54], "diffuse": 36, "cloud": 66, "recLow": 10, "avgLow": 19, "hotHigh": 77, "recHigh": 107, "snowIn": 8.7, "snowDays": 9, "src": "PVWatts v8 (NLR, NSRDB TMY)", "ac": [44, 59, 95, 109, 118, 127, 149, 133, 108, 79, 44, 42], "acA": 1108, "psh": [1.75, 2.65, 3.91, 4.77, 5.06, 5.74, 6.65, 5.89, 4.85, 3.27, 1.84, 1.66], "pshA": 4.0, "cf": 12.6, "stDist": 0.8, "north": [86, 77, 68, 60], "sopt": 23}, "Vancouver, WA": {"n": "Vancouver, WA", "lat": 45.639, "lon": -122.661, "tz": "America/Los_Angeles", "decl": 14.8, "pct": [[87, 87, 87, 87, 87], [85, 90, 93, 92, 87], [83, 92, 97, 95, 86], [80, 93, 99, 96, 84], [77, 92, 100, 96, 82], [74, 91, 100, 96, 80], [72, 90, 99, 95, 78]], "opt": 34, "wopt": 60, "ghi": [1.1, 1.87, 3.12, 4.44, 5.28, 6.35, 7.15, 5.83, 4.28, 2.58, 1.41, 0.89], "cmf": [0.56, 0.61, 0.68, 0.71, 0.71, 0.8, 0.95, 0.88, 0.83, 0.74, 0.65, 0.57], "diffuse": 34, "cloud": 62, "recLow": 5, "avgLow": 19, "hotHigh": 82, "recHigh": 113, "snowIn": 16.0, "snowDays": 14, "src": "PVWatts v8 (NLR, NSRDB TMY)", "ac": [35, 69, 83, 107, 134, 133, 154, 141, 118, 77, 45, 34], "acA": 1130, "psh": [1.42, 3.01, 3.43, 4.65, 5.74, 6.01, 6.8, 6.29, 5.29, 3.23, 1.9, 1.36], "pshA": 4.09, "cf": 12.9, "stDist": 0.8, "north": [87, 79, 70, 61], "sopt": 21}, "Portland, OR": {"n": "Portland, OR", "lat": 45.515, "lon": -122.679, "tz": "America/Los_Angeles", "decl": 14.8, "pct": [[87, 87, 87, 87, 87], [85, 90, 93, 92, 87], [83, 92, 97, 95, 86], [80, 93, 99, 96, 84], [77, 92, 100, 96, 82], [74, 91, 100, 96, 80], [72, 90, 99, 95, 78]], "opt": 34, "wopt": 60, "ghi": [1.11, 1.88, 3.14, 4.45, 5.25, 6.33, 7.16, 5.85, 4.29, 2.59, 1.42, 0.9], "cmf": [0.57, 0.61, 0.68, 0.71, 0.71, 0.8, 0.95, 0.88, 0.83, 0.74, 0.65, 0.57], "diffuse": 34, "cloud": 62, "recLow": 6, "avgLow": 19, "hotHigh": 83, "recHigh": 115, "snowIn": 11.2, "snowDays": 10, "src": "PVWatts v8 (NLR, NSRDB TMY)", "ac": [40, 55, 91, 107, 132, 128, 158, 136, 122, 81, 49, 40], "acA": 1139, "psh": [1.59, 2.42, 3.76, 4.65, 5.63, 5.83, 7.08, 6.13, 5.47, 3.36, 2.06, 1.56], "pshA": 4.13, "cf": 13.0, "stDist": 1.4, "north": [87, 79, 70, 61], "sopt": 21}, "Walla Walla, WA": {"n": "Walla Walla, WA", "lat": 46.065, "lon": -118.343, "tz": "America/Los_Angeles", "decl": 13.9, "pct": [[86, 86, 86, 86, 86], [85, 90, 92, 90, 85], [83, 93, 97, 93, 83], [81, 94, 99, 94, 81], [78, 94, 100, 94, 78], [76, 93, 100, 93, 76], [74, 92, 99, 92, 74]], "opt": 36, "wopt": 60, "ghi": [1.27, 2.12, 3.77, 5.23, 6.33, 7.19, 7.7, 6.22, 4.6, 2.97, 1.41, 0.93], "cmf": [0.65, 0.7, 0.8, 0.81, 0.83, 0.88, 0.98, 0.91, 0.87, 0.83, 0.62, 0.57], "diffuse": 30, "cloud": 55, "recLow": -8, "avgLow": 5, "hotHigh": 90, "recHigh": 113, "snowIn": 31.0, "snowDays": 31, "src": "PVWatts v8 (NLR, NSRDB TMY)", "ac": [39, 58, 105, 135, 145, 150, 170, 160, 128, 96, 56, 37], "acA": 1279, "psh": [1.54, 2.57, 4.3, 5.83, 6.27, 6.85, 7.69, 7.23, 5.82, 3.97, 2.3, 1.46], "pshA": 4.65, "cf": 14.6, "stDist": 1.0, "north": [86, 77, 68, 59], "sopt": 22}, "Spokane, WA": {"n": "Spokane, WA", "lat": 47.659, "lon": -117.426, "tz": "America/Los_Angeles", "decl": 13.9, "pct": [[84, 84, 84, 84, 84], [84, 89, 91, 89, 83], [82, 92, 96, 92, 82], [80, 94, 99, 93, 79], [78, 94, 100, 94, 77], [76, 94, 100, 93, 75], [74, 93, 99, 92, 73]], "opt": 36, "wopt": 60, "ghi": [1.17, 2.13, 3.7, 5.11, 6.25, 6.94, 7.68, 6.11, 4.5, 2.87, 1.34, 0.91], "cmf": [0.66, 0.74, 0.82, 0.82, 0.82, 0.87, 0.99, 0.92, 0.9, 0.88, 0.69, 0.64], "diffuse": 31, "cloud": 57, "recLow": -13, "avgLow": -2, "hotHigh": 87, "recHigh": 111, "snowIn": 35.4, "snowDays": 33, "src": "PVWatts v8 (NLR, NSRDB TMY)", "ac": [44, 68, 103, 133, 147, 140, 175, 157, 130, 95, 51, 44], "acA": 1286, "psh": [1.69, 2.97, 4.1, 5.61, 6.22, 6.26, 7.62, 6.79, 5.71, 3.82, 2.04, 1.66], "pshA": 4.54, "cf": 14.7, "stDist": 0.7, "north": [84, 76, 66, 57], "sopt": 23}, "Yakima, WA": {"n": "Yakima, WA", "lat": 46.602, "lon": -120.506, "tz": "America/Los_Angeles", "decl": 14.6, "pct": [[84, 84, 84, 84, 84], [84, 89, 91, 89, 83], [82, 92, 96, 92, 81], [80, 94, 99, 93, 79], [78, 94, 100, 93, 77], [76, 94, 100, 93, 74], [74, 93, 99, 92, 72]], "opt": 36, "wopt": 60, "ghi": [1.31, 2.44, 3.95, 5.3, 6.55, 7.23, 7.64, 6.31, 4.67, 3.07, 1.58, 1.0], "cmf": [0.68, 0.82, 0.86, 0.84, 0.88, 0.9, 0.99, 0.95, 0.91, 0.91, 0.76, 0.65], "diffuse": 29, "cloud": 53, "recLow": -8, "avgLow": 6, "hotHigh": 91, "recHigh": 114, "snowIn": 20.8, "snowDays": 19, "src": "PVWatts v8 (NLR, NSRDB TMY)", "ac": [54, 84, 116, 135, 161, 163, 177, 159, 136, 107, 69, 47], "acA": 1408, "psh": [2.1, 3.64, 4.66, 5.76, 6.91, 7.34, 7.84, 7.05, 6.08, 4.39, 2.77, 1.8], "pshA": 5.03, "cf": 16.1, "stDist": 0.6, "north": [84, 75, 66, 57], "sopt": 23}, "Paris, France": {"n": "Paris, France", "lat": 48.857, "lon": 2.352, "tz": "Europe/Paris", "decl": 1.6, "pct": [[85, 85, 85, 85, 85], [85, 90, 92, 89, 84], [84, 94, 96, 91, 81], [83, 95, 99, 92, 79], [81, 96, 100, 92, 76], [80, 96, 100, 91, 74], [78, 95, 99, 90, 72]], "opt": 36, "wopt": 60, "ghi": [0.92, 1.7, 3.12, 4.53, 5.43, 6.05, 5.63, 4.86, 3.66, 2.29, 1.15, 0.73], "cmf": [0.58, 0.67, 0.72, 0.71, 0.73, 0.74, 0.72, 0.74, 0.74, 0.74, 0.68, 0.58], "diffuse": 40, "cloud": 66, "recLow": 14, "avgLow": 21, "hotHigh": 77, "recHigh": 105, "snowIn": 4.8, "snowDays": 5, "src": "Estimate: Open-Meteo history + pvlib, scaled to PVWatts", "ac": [34, 51, 91, 113, 128, 133, 129, 121, 100, 75, 41, 27], "acA": 1044, "psh": [1.49, 2.48, 4.02, 5.14, 5.61, 6.02, 5.67, 5.32, 4.51, 3.28, 1.85, 1.2], "pshA": 3.89, "cf": 11.9, "stDist": null, "north": [85, 77, 68, 60], "sopt": 22}};
+const ZIPX={'98532':'Chehalis, WA','98531':'Chehalis, WA','98533':'Chehalis, WA','99362':'Walla Walla, WA'};
+const Z3={980:'Seattle, WA',981:'Seattle, WA',982:'Seattle, WA',983:'Tacoma, WA',984:'Tacoma, WA',985:'Olympia, WA',986:'Vancouver, WA',970:'Portland, OR',971:'Portland, OR',972:'Portland, OR',973:'Portland, OR',988:'Yakima, WA',989:'Yakima, WA',990:'Spokane, WA',991:'Spokane, WA',992:'Spokane, WA',993:'Walla Walla, WA',994:'Walla Walla, WA',750:'Paris, France'};
+const KEYS={'Chehalis, WA':'chehalis centralia napavine winlock','Olympia, WA':'olympia lacey tumwater','Seattle, WA':'seattle','Tacoma, WA':'tacoma puyallup lakewood steilacoom','Vancouver, WA':'vancouver','Portland, OR':'portland','Walla Walla, WA':'walla walla college place','Spokane, WA':'spokane','Yakima, WA':'yakima','Paris, France':'paris france'};
+const DM=[31,28,31,30,31,30,31,31,30,31,30,31];
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const R=Math.PI/180,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const names=Object.keys(DATA);
+
+function sun(ms,lat,lon){
+  const jd=ms/864e5+2440587.5,T=(jd-2451545)/36525;
+  const L0=(280.46646+T*(36000.76983+T*0.0003032))%360,Mm=357.52911+T*(35999.05029-0.0001537*T);
+  const e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const C=Math.sin(Mm*R)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*Mm*R)*(0.019993-0.000101*T)+Math.sin(3*Mm*R)*0.000289;
+  const tl=L0+C,ta=Mm+C,dist=1.000001018*(1-e*e)/(1+e*Math.cos(ta*R));
+  const om=125.04-1934.136*T,lam=tl-0.00569-0.00478*Math.sin(om*R);
+  const eps=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60+0.00256*Math.cos(om*R);
+  const dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R));
+  const y=Math.tan(eps*R/2)**2;
+  const eot=4/R*(y*Math.sin(2*L0*R)-2*e*Math.sin(Mm*R)+4*e*y*Math.sin(Mm*R)*Math.cos(2*L0*R)-0.5*y*y*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*Mm*R));
+  const d=new Date(ms),utcMin=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;
+  let ha=(utcMin+eot+4*lon)/4-180;if(ha<-180)ha+=360;if(ha>180)ha-=360;
+  const cz=Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos(ha*R);
+  const z=Math.acos(Math.max(-1,Math.min(1,cz)));
+  let az=Math.atan2(Math.sin(ha*R),Math.cos(ha*R)*Math.sin(lat*R)-Math.tan(dec)*Math.cos(lat*R))/R+180;
+  return{el:90-z/R,az,dec:dec/R,eot,dist};
+}
+const ghiCS=el=>{if(el<=0)return 0;const c=Math.sin(el*R);return 1098*c*Math.exp(-0.057/c)};
+const uvCS=el=>el<=0?0:12.5*Math.sin(el*R)**2.42;
+const airmass=el=>{const z=90-el;return el<=0?null:1/(Math.cos(z*R)+0.50572*(96.07995-z)**-1.6364)};
+function localYMD(tz,ms=Date.now()){const p=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ms));const g=t=>+p.find(x=>x.type===t).value;return[g('year'),g('month'),g('day')]}
+function dayTimes(loc,y,m,d){
+  const base=Date.UTC(y,m-1,d),lon=loc.lon,lat=loc.lat;
+  const s=sun(base+(720-4*lon)*6e4,lat,lon);
+  const noon=720-4*lon-s.eot;
+  const ang=a=>{const c=(Math.sin(a*R)-Math.sin(lat*R)*Math.sin(s.dec*R))/(Math.cos(lat*R)*Math.cos(s.dec*R));return c<-1||c>1?null:Math.acos(c)/R};
+  const h0=ang(-0.833),h6=ang(6),hc=ang(-6);
+  const t=mins=>mins==null?null:base+mins*6e4;
+  return{noon:t(noon),rise:h0==null?null:t(noon-4*h0),set:h0==null?null:t(noon+4*h0),gold:h6==null?null:t(noon+4*h6),goldAm:h6==null?null:t(noon-4*h6),dawn:hc==null?null:t(noon-4*hc),dusk:hc==null?null:t(noon+4*hc),len:h0==null?(s.dec*lat>0?1440:0):8*h0,noonEl:90-Math.abs(lat-s.dec),dec:s.dec,eot:s.eot,dist:s.dist};
+}
+const tfmt=(ms,tz)=>ms==null?'—':new Date(ms).toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'});
+const hm=min=>`${Math.floor(min/60)}h ${String(Math.round(min%60)).padStart(2,'0')}m`;
+const uvColor=u=>u<3?'#3f9a4a':u<6?'#d9b62e':u<8?'#e47b25':u<11?'#d03b3b':'#8e48b8';
+const uvWord=u=>u<3?'Low':u<6?'Moderate':u<8?'High':u<11?'Very high':'Extreme';
+const pc=v=>v>=95?'p1':v>=85?'p2':v>=75?'p3':'p4';
+
+let saved=['Chehalis, WA','Walla Walla, WA','Paris, France'],cur=saved[0];
+try{const s=JSON.parse(localStorage.getItem('solar-locs')||'null');if(s&&s.list&&s.list.length){saved=s.list.filter(n=>DATA[n]);cur=DATA[s.cur]?s.cur:saved[0]}}catch(e){}
+const save=()=>{try{localStorage.setItem('solar-locs',JSON.stringify({list:saved,cur}))}catch(e){}};
+
+function lookup(q){
+  q=q.trim().toLowerCase();
+  if(/^\d{5}$/.test(q))return ZIPX[q]||Z3[q.slice(0,3)]||null;
+  if(q.length<3)return null;
+  return names.find(n=>n.toLowerCase().startsWith(q))||names.find(n=>KEYS[n].includes(q))||null;
+}
+
+function render(){
+  $('chips').innerHTML=saved.map(n=>`<div class="chip${n===cur?' on':''}" data-n="${esc(n)}"><span>${esc(n)}</span><b aria-label="Remove">×</b></div>`).join('');
+  const L=DATA[cur];if(!L)return;
+  const tz=L.tz,[y,m,d]=localYMD(tz);
+  const mx=Math.max(...L.ac),best=L.ac.indexOf(mx),mn=Math.min(...L.ac),worst=L.ac.indexOf(mn);
+
+  $('hero').innerHTML=`<h2>${esc(L.n)}</h2><p class="sub">Example: a 10 kW system on a south-facing 6/12 roof</p>
+  <div class="stats">
+   <div><small>Per year</small><strong class="big" style="font-size:40px;color:var(--sun2)">${(L.acA*10).toLocaleString()}</strong><small>kWh from 10 kW · ${L.acA.toLocaleString()} per kW</small></div>
+   <div><small>Peak sun hours</small><strong>${L.pshA}</strong><small>per day on the panel, yearly average</small></div>
+   <div><small>Capacity factor</small><strong>${L.cf}%</strong><small>of nameplate, around the clock</small></div>
+   <div><small>Best ÷ worst month</small><strong>${(mx/mn).toFixed(1)}×</strong><small>${M[best]} ${(mx*10).toLocaleString()} vs ${M[worst]} ${mn*10} kWh</small></div>
+  </div>
+  <p class="sub" style="margin:14px 0 0">Monthly output, thousands of kWh</p><div class="bars">${L.ac.map(v=>`<div><em>${(v*10/1000).toFixed(1)}k</em><i style="height:${(v/mx*100*0.82).toFixed(1)}%"></i></div>`).join('')}</div>
+  <div class="mon">${M.map(x=>`<span>${x[0]}</span>`).join('')}</div>
+  <div class="stats" style="margin-top:14px">
+   <div><small>Average per day</small><strong>${Math.round(L.acA*10/365)} kWh</strong><small>${M[best]} ≈ ${Math.round(mx*10/DM[best])}/day · ${M[worst]} ≈ ${Math.round(mn*10/DM[worst])}/day</small></div>
+   <div><small>Lowest-sun month (${M[L.psh.indexOf(Math.min(...L.psh))]})</small><strong>${Math.min(...L.psh)} hrs</strong><small>peak sun per day</small></div>
+   <div><small>Highest-sun month (${M[L.psh.indexOf(Math.max(...L.psh))]})</small><strong>${Math.max(...L.psh)} hrs</strong><small>peak sun per day</small></div>
+  </div>`;
+
+  const P=['Flat','2/12','4/12','6/12','8/12','10/12','12/12'],A=['E','SE','S','SW','W','N'];
+  $('roof').innerHTML=`<h2>Roof pitch and direction</h2><p class="sub">Yearly output as a % of the best possible angle here</p>
+  <table><thead><tr><th></th>${A.map(a=>`<th>${a}</th>`).join('')}</tr></thead><tbody>
+  ${L.pct.map((r,i)=>`<tr><td class="l">${P[i]}</td>${r.map(v=>`<td class="${pc(v)}">${v}</td>`).join('')}${i<4?`<td class="${pc(L.north[i])} nc">${L.north[i]}</td>`:'<td class="nx">—</td>'}</tr>`).join('')}</tbody></table>
+  <p class="sub" style="margin:10px 0 0">North-facing roofs: flat to 2/12 keeps ${L.north[1]}–${L.north[0]}% of the best output, 4/12 keeps ${L.north[2]}% and 6/12 keeps ${L.north[3]}%. Steeper north faces aren’t worth panels.</p>
+  <div class="stats" style="margin-top:12px">
+   <div><small>Best tilt, whole year</small><strong>${L.opt}°</strong><small>≈ ${(Math.tan(L.opt*R)*12).toFixed(1)}/12 pitch, facing true south</small></div>
+   <div><small>Best tilt, May to Sep</small><strong>${L.sopt}°</strong><small>≈ ${(Math.tan(L.sopt*R)*12).toFixed(1)}/12 pitch, for summer-heavy use</small></div>
+   <div><small>Best tilt, Nov to Jan</small><strong>${L.wopt>=60?'60°+':L.wopt+'°'}</strong><small>for winter-heavy or off-grid use</small></div>
+   <div><small>True south vs compass</small><strong>${L.decl}° ${L.decl>=0?'E':'W'}</strong><small>magnetic declination: point the compass ${Math.round(180-L.decl)}° for true south</small></div>
+  </div>`;
+
+  const dec21=Date.UTC(y,11,21),sp=hr=>sun(dec21+((hr*60)-4*L.lon-dayTimes(L,y,12,21).eot)*6e4,L.lat,L.lon);
+  const s9=sp(9),s12=sp(12),shad=s=>s.el>0?(Math.abs(Math.cos((s.az-180)*R))/Math.tan(s.el*R)):null;
+  $('design').innerHTML=`<h2>Design numbers</h2><p class="sub">For string sizing, racking and shading, from 20 years of weather history</p>
+  <div class="stats">
+   <div><small>Coldest on record</small><strong>${L.recLow}°F</strong><small>use for max Voc string sizing</small></div>
+   <div><small>Typical coldest night of the year</small><strong>${L.avgLow}°F</strong><small>average of each year's low</small></div>
+   <div><small>Hottest month, avg high</small><strong>${L.hotHigh}°F</strong><small>record ${L.recHigh}°F, for Vmp and wire derating</small></div>
+   <div><small>Snowfall (grid estimate)</small><strong>${L.snowIn} in/yr</strong><small>${L.snowDays} snow days a year</small></div>
+   <div><small>Winter solstice noon sun</small><strong>${s12.el.toFixed(1)}°</strong><small>lowest midday sun of the year</small></div>
+   <div><small>Shadow on Dec 21, per 1 ft of height</small><strong>${shad(s12).toFixed(1)} ft</strong><small>at noon · ${s9.el>0?shad(s9).toFixed(1)+' ft at 9 am and 3 pm':'sun not up at 9 am'}</small></div>
+   <div><small>Cold Voc multiplier</small><strong>×${(1+0.0027*(25-(L.recLow-32)*5/9)).toFixed(3)}</strong><small>at record low, −0.27%/°C module (check datasheet)</small></div>
+   <div><small>Summer heat loss at peak</small><strong>−${Math.round(0.35*((L.hotHigh-32)*5/9+30-25))}%</strong><small>cell ≈ air +30°C on a roof, −0.35%/°C Pmax</small></div>
+  </div>`;
+
+  const now=Date.now(),sn=sun(now,L.lat,L.lon),t=dayTimes(L,y,m,d);
+  const yd=new Date(Date.UTC(y,m-1,d)-864e5),ty=dayTimes(L,yd.getUTCFullYear(),yd.getUTCMonth()+1,yd.getUTCDate());
+  const diff=(t.len-ty.len)*60;
+  $('today').innerHTML=`<h2>The sun today</h2><p class="sub">${new Date().toLocaleDateString('en-US',{timeZone:tz,weekday:'long',month:'long',day:'numeric'})} · local time in ${esc(L.n.split(',')[0])}</p>
+  <div class="stats">
+   <div><small>Sunrise</small><strong>${tfmt(t.rise,tz)}</strong><small>first light ${tfmt(t.dawn,tz)}</small></div>
+   <div><small>Sunset</small><strong>${tfmt(t.set,tz)}</strong><small>last light ${tfmt(t.dusk,tz)}</small></div>
+   <div><small>Daylight</small><strong>${hm(t.len)}</strong><small>${diff>=0?'+':'−'}${Math.floor(Math.abs(diff)/60)}m ${Math.round(Math.abs(diff)%60)}s vs yesterday</small></div>
+   <div><small>Solar noon</small><strong>${tfmt(t.noon,tz)}</strong><small>sun peaks at ${t.noonEl.toFixed(1)}°</small></div>
+   <div><small>Sun right now</small><strong>${sn.el>0?sn.el.toFixed(1)+'° up':'Below horizon'}</strong><small>${sn.el>0?'bearing '+Math.round(sn.az)+'°':'≈ '+Math.abs(sn.el).toFixed(0)+'° below'}</small></div>
+   <div><small>Clear-sky sunlight now</small><strong>${Math.round(ghiCS(sn.el))} W/m²</strong><small>on flat ground, before clouds</small></div>
+   <div><small>Golden hour</small><strong>${tfmt(t.gold,tz)}</strong><small>until sunset · morning ends ${tfmt(t.goldAm,tz)}</small></div>
+  </div>
+  <svg id="path" role="img" aria-label="Sun path across the sky for the solstices, equinox and today"></svg>`;
+  drawPath(L,y,m,d,now);
+
+  const uvNow=uvCS(sn.el)*L.cmf[m-1],uvPk=uvCS(t.noonEl)*L.cmf[m-1],uvClear=uvCS(t.noonEl);
+  let w0=null,w1=null;for(let k=0;k<=1440;k+=10){const ms=Date.UTC(y,m-1,d)+k*6e4+(-4*L.lon)*0;const e=sun(t.noon-720*6e4+k*6e4,L.lat,L.lon).el;if(uvCS(e)>=3){if(w0==null)w0=t.noon-720*6e4+k*6e4;w1=t.noon-720*6e4+k*6e4}}
+  const burn=(med,u)=>u<1?'no burn risk':u<2&&med>200?'4+ hrs':`~${Math.round(med/(u*1.5))} min`;
+  const mU=M.map((_,i)=>{const mm=dayTimes(L,y,i+1,15);return uvCS(mm.noonEl)*L.cmf[i]});
+  $('uv').innerHTML=`<h2>UV index</h2><p class="sub">How strong the sunburning rays are</p>
+  <div class="uvbig"><div class="uvdial" style="background:${uvColor(uvPk)}">${uvPk<1?'<1':Math.round(uvPk)}</div><div><strong style="font-size:20px">${uvWord(uvPk)} at midday</strong><br><span class="mute">Typical peak today with this month's usual clouds. A clear day reaches ${uvClear.toFixed(1)}.</span></div></div>
+  <div class="stats">
+   <div><small>Right now</small><strong>${uvNow.toFixed(1)}</strong><small>${uvWord(uvNow)}</small></div>
+   <div><small>Sunscreen needed</small><strong>${w0?tfmt(w0,tz)+'–'+tfmt(w1,tz):'Not today'}</strong><small>UV 3 or higher on a clear day</small></div>
+   <div><small>Time to burn at peak, fair skin</small><strong>${burn(250,uvClear)}</strong><small>clear sky, no sunscreen</small></div>
+   <div><small>Medium skin</small><strong>${burn(350,uvClear)}</strong><small>olive or light brown</small></div>
+  </div>
+  <div class="ubars">${mU.map((u,i)=>`<div><em>${u.toFixed(0)}</em><i style="height:${Math.max(3,u/Math.max(...mU,1)*80)}%;background:${uvColor(u)}${i===m-1?';outline:2px solid #fff':''}"></i></div>`).join('')}</div>
+  <div class="mon">${M.map(x=>`<span>${x[0]}</span>`).join('')}</div>
+  <p class="sub" style="margin-top:8px">Typical midday UV by month. Snow, water and sand reflect extra UV, and high elevation adds about 10% per 1,000 m.</p>`;
+
+  const nx=[['Winter solstice',Date.UTC(2026,11,21,20,50)],['Spring equinox',Date.UTC(2027,2,20,14,24)],['Summer solstice',Date.UTC(2027,5,21,8,10)],['Fall equinox',Date.UTC(2027,8,23,0,1)],['Winter solstice',Date.UTC(2027,11,22,2,42)]].find(x=>x[1]>now);
+  const ghiA=(L.ghi.reduce((a,b,i)=>a+b*[31,28.25,31,30,31,30,31,31,30,31,30,31][i],0)).toFixed(0);
+  const rows=[
+   ['Next season change',nx?`${nx[0]} · ${new Date(nx[1]).toLocaleDateString('en-US',{timeZone:tz,month:'short',day:'numeric'})} (${Math.ceil((nx[1]-now)/864e5)} days)`:'—'],
+   ['Sun at solar noon today',`${t.noonEl.toFixed(1)}° above horizon`],
+   ['Sun at noon, summer solstice',`${(90-Math.abs(L.lat-23.44)).toFixed(1)}°`],
+   ['Longest day / shortest day',`${hm(dayTimes(L,y,6,21).len)} / ${hm(dayTimes(L,y,12,21).len)}`],
+   ['Sunlight on flat ground, yearly',`${ghiA} kWh/m²`],
+   ['Darkest month, flat ground',`${Math.min(...L.ghi)} kWh/m²/day (${M[L.ghi.indexOf(Math.min(...L.ghi))]})`],
+   ['Share of sunlight that is diffuse',`${L.diffuse}% (scattered by clouds and sky)`],
+   ['Average cloud cover',`${L.cloud}%`],
+   ['Sun’s declination today',`${t.dec.toFixed(2)}°`],
+   ['Equation of time today',`${t.eot>=0?'+':'−'}${Math.floor(Math.abs(t.eot))}m ${Math.round(Math.abs(t.eot)%1*60)}s (sundial vs clock)`],
+   ['Earth–Sun distance today',`${(t.dist*92.956).toFixed(2)} million miles`],
+   ['Sunlight above the atmosphere',`${Math.round(1361/t.dist**2)} W/m² today`],
+   ['Sunlight’s trip to Earth today',`${Math.floor(t.dist*499.005/60)} min ${Math.round(t.dist*499.005%60)} s`],
+   ['Air mass at noon',`${airmass(t.noonEl)?airmass(t.noonEl).toFixed(2):'—'} (1.00 = sun overhead)`],
+   ['Latitude, longitude',`${L.lat.toFixed(3)}°, ${L.lon.toFixed(3)}°`],
+   ['Production data source',esc(L.src)+(L.stDist!=null?` · weather station ${L.stDist} mi away`:'')]
+  ];
+  $('more').innerHTML=`<h2>Deep dive</h2>
+  <p class="sub">How clear the sky really is: sunlight reaching the ground as a % of a perfectly clear sky</p>
+  <div class="ubars" style="height:90px">${L.cmf.map((c,i)=>`<div><em>${Math.round(c*100)}</em><i style="height:${c*85}%;background:#5b8fd6${i===m-1?';outline:2px solid #fff':''}"></i></div>`).join('')}</div>
+  <div class="mon">${M.map(x=>`<span>${x[0]}</span>`).join('')}</div>
+  <p class="sub" style="margin-top:16px">The analemma: where the sun sits at 12:00 on the clock, every week of the year. The figure-8 comes from Earth’s tilt and its oval orbit.</p>
+  <svg id="ana" style="width:100%;height:260px;display:block" role="img" aria-label="Analemma figure-eight of the sun's noon position over a year"></svg>
+  <dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+  drawAna(L,y,now);
+  $('fine').textContent='Preview with 10 built-in locations. Production is from NLR PVWatts v8 (standard modules, roof mount, 14% losses) for US sites, and an estimate for Paris. Pitch table, temperatures, snow and cloud data come from Open-Meteo weather history (2005–2024); grid data smooths local extremes, so use ASHRAE design temps on permit sets. UV is a clear-sky model adjusted for typical clouds, not a forecast. Magnetic declination is approximate.';
+}
+
+function drawPath(L,y,m,d,now){
+  const svg=$('path'),W=svg.clientWidth||600,H=230,pad=28;
+  const X=az=>pad+(az-45)/270*(W-2*pad),Yv=el=>H-pad-el/75*(H-2*pad);
+  const curve=(mm,dd)=>{const t=dayTimes(L,y,mm,dd),pts=[];for(let k=-720;k<=720;k+=10){const s=sun(t.noon+k*6e4,L.lat,L.lon);if(s.el>0&&s.az>=45&&s.az<=315)pts.push(`${X(s.az).toFixed(1)},${Yv(s.el).toFixed(1)}`)}return pts.join(' ')};
+  const lab=(mm,dd,txt,c)=>{const t=dayTimes(L,y,mm,dd),s=sun(t.noon,L.lat,L.lon);return`<text x="${X(s.az)}" y="${Yv(s.el)-6}" fill="${c}" font-size="12" text-anchor="middle">${txt}</text>`};
+  const sn=sun(now,L.lat,L.lon);
+  let g='';for(const e of[0,15,30,45,60,75])g+=`<line x1="${pad}" x2="${W-pad}" y1="${Yv(e)}" y2="${Yv(e)}" stroke="#232b40"/><text x="4" y="${Yv(e)+4}" fill="#98a1b6" font-size="11">${e}°</text>`;
+  for(const[a,t]of[[90,'E'],[135,'SE'],[180,'S'],[225,'SW'],[270,'W']])g+=`<text x="${X(a)}" y="${H-8}" fill="#98a1b6" font-size="12" text-anchor="middle">${t}</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=g+
+   `<polyline points="${curve(6,21)}" fill="none" stroke="#ffcf6b" stroke-width="2"/>${lab(6,21,'Jun 21','#ffcf6b')}`+
+   `<polyline points="${curve(3,20)}" fill="none" stroke="#98a1b6" stroke-width="1.5" stroke-dasharray="4 4"/>${lab(3,20,'Mar & Sep','#98a1b6')}`+
+   `<polyline points="${curve(12,21)}" fill="none" stroke="#5b8fd6" stroke-width="2"/>${lab(12,21,'Dec 21','#9cc0f2')}`+
+   `<polyline points="${curve(m,d)}" fill="none" stroke="#f29b2c" stroke-width="3"/>`+
+   (sn.el>0?`<circle cx="${X(sn.az)}" cy="${Yv(sn.el)}" r="8" fill="#ffcf6b" stroke="#fff" stroke-width="2"/>`:'')+
+   `<text x="${W-pad}" y="16" fill="#f29b2c" font-size="12" text-anchor="end">Today${sn.el>0?' · ● now':''}</text>`;
+}
+
+function drawAna(L,y,now){
+  const svg=$('ana'),W=svg.clientWidth||600,H=260,pad=30,std={'America/Los_Angeles':-8,'Europe/Paris':1}[L.tz]??0;
+  const pts=[];for(let k=0;k<366;k+=3){const ms=Date.UTC(y,0,1+k,12-std);pts.push(sun(ms,L.lat,L.lon))}
+  const azs=pts.map(p=>p.az),els=pts.map(p=>p.el),a0=Math.min(...azs)-2,a1=Math.max(...azs)+2,e0=Math.max(0,Math.min(...els)-3),e1=Math.max(...els)+3;
+  const sc=Math.min((W-2*pad)/(a1-a0),(H-2*pad)/(e1-e0)),cx=W/2,X=a=>cx+(a-(a0+a1)/2)*sc,Yv=e=>H-pad-(e-e0)*sc;
+  const [ty,tm,td]=localYMD(L.tz,now),tp=sun(Date.UTC(ty,tm-1,td,12-std),L.lat,L.lon);
+  let g='';for(let e=Math.ceil(e0/10)*10;e<=e1;e+=10)g+=`<line x1="${pad}" x2="${W-pad}" y1="${Yv(e)}" y2="${Yv(e)}" stroke="#232b40"/><text x="4" y="${Yv(e)+4}" fill="#98a1b6" font-size="11">${e}°</text>`;
+  const mk=(mo,txt)=>{const p=sun(Date.UTC(y,mo,1,12-std),L.lat,L.lon);return`<circle cx="${X(p.az)}" cy="${Yv(p.el)}" r="2.5" fill="#98a1b6"/><text x="${X(p.az)+7}" y="${Yv(p.el)+4}" fill="#98a1b6" font-size="11">${txt}</text>`};
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=g+`<polyline points="${pts.map(p=>X(p.az).toFixed(1)+','+Yv(p.el).toFixed(1)).join(' ')}" fill="none" stroke="#ffcf6b" stroke-width="2"/>`+
+   [[1,'Feb'],[4,'May'],[7,'Aug'],[10,'Nov']].map(([a,b])=>mk(a,b)).join('')+
+   `<circle cx="${X(tp.az)}" cy="${Yv(tp.el)}" r="7" fill="#f29b2c" stroke="#fff" stroke-width="2"/><text x="${X(tp.az)-10}" y="${Yv(tp.el)+4}" fill="#f29b2c" font-size="12" text-anchor="end">today</text>`;
+}
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const n=c.dataset.n;if(e.target.tagName==='B'){saved=saved.filter(x=>x!==n);if(cur===n)cur=saved[0]}else cur=n;save();render()});
+$('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim(),n=lookup(q);
+  if(!n){$('msg').textContent=`No preview data for "${q}". This preview covers 10 places in WA, OR and Paris.`;return}
+  if(!saved.includes(n))saved.push(n);cur=n;$('q').value='';
+  $('msg').textContent=/^\d{5}$/.test(q)&&!ZIPX[q]?`Showing nearest preview location for ${q}: ${n}`:'';save();render()});
+$('refresh').addEventListener('click',render);
+$('jump').addEventListener('click',()=>$('system').scrollIntoView({behavior:'smooth'}));
+$('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+new ResizeObserver(()=>{const L=DATA[cur];if(!L)return;const[y,m,d]=localYMD(L.tz);drawPath(L,y,m,d,Date.now())}).observe($('path')||document.body);
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

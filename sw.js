@@ -11,13 +11,14 @@
 
 // Bump on every deploy, together with the version and build number in both
 // pages and CHANGELOG.md.
-var CACHE = "here-and-there-v35";
+var CACHE = "here-and-there-v36";
 
 var SHELL = [
   "./",
   "./index.html",
   "./outpost/",
   "./seahawks/",
+  "./solar/",
   "./outpost/paris-sky.svg",
   "./outpost/walla-sky.svg",
   "./manifest.webmanifest",
