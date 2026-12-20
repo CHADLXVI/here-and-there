@@ -10,6 +10,7 @@ numbered one by one.
 
 | Version | Build | Date | Change |
 | --- | --- | --- | --- |
+| 1.15.1 | 47 | 2026-12-19 | Solar tab: two-column wide layout for computers; phone layout unchanged |
 | 1.15.0 | 46 | 2026-12-19 | Solar tab: sun times and path, UV index, solar production for a 10 kW system, roof pitch and direction (north included), design temps, for 10 locations |
 | 1.14.1 | 45 | 2026-12-19 | Seahawks tab: season table no longer runs off the side of phone screens |
 | 1.14.0 | 44 | 2026-12-19 | Seahawks scorebug: full-width Has Ball strip showing the down and distance |
