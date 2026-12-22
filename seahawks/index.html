@@ -338,7 +338,7 @@ footer a{color:inherit}
 
   <footer>
     <p>Scores, plays, standings and playoff odds come from ESPN's public feeds, which are unofficial and can run 15&ndash;45 seconds behind TV. During a game this page updates itself every 5 seconds while it is open; Refresh forces an update. The big playoff chance is the average of the sources shown as dots, collected a few times a day; the smaller odds are ESPN's. "Finish at", "wins to lock it up", games back and the rooting guide are plain win-loss math and ignore tiebreakers. Team names and colors are shown for personal use; this page is not affiliated with the NFL or any team.</p>
-    <p>Here and There &middot; Built by Chad &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md">v1.16.1 &middot; build 49</a></p>
+    <p>Here and There &middot; Built by Chad &middot; <a id="appVersion" href="https://github.com/CHADLXVI/here-and-there/blob/main/CHANGELOG.md">v1.16.2 &middot; build 50</a></p>
   </footer>
 </div>
 <script>
@@ -759,10 +759,11 @@ function confData(){
   return out;
 }
 function standRow(id){ var c = confData(), i; if (!c) return null; for (i = 0; i < c.teams.length; i++) if (c.teams[i].id === String(id)) return c.teams[i]; return null; }
-function rivals(c, me, target, useMax){
-  // wild-card rivals that finish level with or ahead of `target`: in each division, one of them is the division winner
+function rivals(c, me, target, useMax, gift){
+  // wild-card rivals that finish level with or ahead of `target`: in each division, one of them is the division winner.
+  // `gift` = wins a rival is certain to add (its remaining games against Seattle, when Seattle loses out).
   var by = {}, i, t, n = 0, k;
-  for (i = 0; i < c.teams.length; i++) { t = c.teams[i]; if (t.id === me.id) continue; if ((useMax ? t.pts + t.rem >= target : t.pts > target)) by[t.div] = (by[t.div] || 0) + 1; }
+  for (i = 0; i < c.teams.length; i++) { t = c.teams[i]; if (t.id === me.id) continue; if ((useMax ? t.pts + t.rem >= target : t.pts + ((gift && gift[t.id]) || 0) > target)) by[t.div] = (by[t.div] || 0) + 1; }
   for (k in by) if (by.hasOwnProperty(k)) n += Math.max(0, by[k] - 1);
   return { n: n, own: by[me.div] || 0 };
 }
@@ -770,7 +771,9 @@ function finishState(c, me, k){   // "in", "out" or "help" if Seattle wins k mor
   if (me.clinch === "e") return "out";
   if (me.clinch) return "in";
   var r = rivals(c, me, me.pts + k, true); if (r.own === 0 || r.n <= 2) return "in";
-  r = rivals(c, me, me.pts + k, false); if (r.own > 0 && r.n >= 3) return "out";
+  var gift = null, i;
+  if (k === 0) { gift = {}; for (i = 0; i < S.events.length; i++) if (stateOf(S.events[i]) === "pre") { var oid = String(oppIn(S.events[i]).opp.id); gift[oid] = (gift[oid] || 0) + 1; } }   // losing out hands each remaining opponent a win
+  r = rivals(c, me, me.pts + k, false, gift); if (r.own > 0 && r.n >= 3) return "out";
   return "help";
 }
 function chip(ab, extra){ return '<span class="tm" style="background:' + colOf(ab) + ';color:' + inkOf(ab) + (extra || "") + '">' + esc(ab) + '</span>'; }
