@@ -1,0 +1,15 @@
+{
+ "updated": "2026-12-26T04:54Z",
+ "record": "10-5",
+ "sources": [
+  {
+   "id": "ESPN",
+   "name": "ESPN FPI",
+   "url": "https://www.espn.com/nfl/fpi/_/view/projections",
+   "pct": 62.3
+  }
+ ],
+ "avg": 62.3,
+ "min": 62.3,
+ "max": 62.3
+}
