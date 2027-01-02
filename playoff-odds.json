@@ -1,0 +1,27 @@
+{
+ "updated": "2027-01-02T06:17Z",
+ "record": "10-5",
+ "sources": [
+  {
+   "id": "ESPN",
+   "name": "ESPN FPI",
+   "url": "https://www.espn.com/nfl/fpi/_/view/projections",
+   "pct": 93.9
+  },
+  {
+   "id": "PP",
+   "name": "PlayoffPicture.org",
+   "url": "https://playoffpicture.org/nfl/teams/seattle-seahawks/",
+   "pct": 93.0
+  },
+  {
+   "id": "PPG",
+   "name": "Playoff Playground",
+   "url": "https://playoffplayground.com/seahawks-playoff-chances/",
+   "pct": 93.6
+  }
+ ],
+ "avg": 93.5,
+ "min": 93.0,
+ "max": 93.9
+}
